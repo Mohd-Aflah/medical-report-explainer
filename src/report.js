@@ -21,6 +21,6 @@ export async function read(client, file, language, signal) {
   if (!r.is_medical_report) throw new UserError('This does not look like a medical report.'); delete r.is_medical_report; r.language = lang; return r;
 }
 export function explain(e) {
-  if (e instanceof UserError) return e.message; if (e instanceof Anthropic.AuthenticationError) return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.'; if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';
+  if (e instanceof UserError) return e.message; if (e?.name === 'CredentialsError') return 'No API key or sign-in was found. Set ANTHROPIC_API_KEY, or run ant auth login, then restart the app.'; if (e instanceof Anthropic.AuthenticationError) return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.'; if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';
   if (e instanceof Anthropic.BadRequestError) return /credit/i.test(e.message) ? 'The API account has no credit left.' : 'The model could not open this file. It may be damaged, locked or too large.'; if (e instanceof Anthropic.APIConnectionError) return 'The model could not be reached. Check your connection.'; if (e instanceof Anthropic.APIError) return 'The model service had a problem. Try again shortly.'; return 'Something went wrong. Try again.';
 }
