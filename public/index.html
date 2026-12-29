@@ -1,3 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medical report explainer by Mohammed Aflah</title><meta name="author" content="Mohammed Aflah"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%237a3b52'/><path d='M8 12h16M8 20h9' stroke='%23fff' stroke-width='3' stroke-linecap='round'/></svg>"><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>Understand your medical report</h1><p>Get each result in plain words, and questions to take to your doctor. This explains a report. It does not diagnose or replace medical advice.</p><div class="bar"><label class="open"><input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"><span>Open a report</span></label><label>Explain in<select id="lang"><option>English</option><option>Arabic</option><option>Hindi</option><option>Malayalam</option><option>Urdu</option><option>French</option><option>Spanish</option></select></label></div><p id="msg" role="status">Your report is sent to Anthropic's API to be read. This app keeps no copy.</p></header>
-<main id="out" hidden></main><footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Medical report explainer by Mohammed Aflah</title>
+    <meta name="author" content="Mohammed Aflah" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%237a3b52'/><path d='M8 12h16M8 20h9' stroke='%23fff' stroke-width='3' stroke-linecap='round'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Understand your medical report</h1>
+      <p>
+        Get each result in plain words, and questions to take to your doctor. This explains a report. It does not
+        diagnose or replace medical advice.
+      </p>
+      <div class="bar">
+        <label class="open"
+          ><input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" /><span
+            >Open a report</span
+          ></label
+        ><label
+          >Explain in<select id="lang">
+            <option>English</option>
+            <option>Arabic</option>
+            <option>Hindi</option>
+            <option>Malayalam</option>
+            <option>Urdu</option>
+            <option>French</option>
+            <option>Spanish</option>
+          </select></label
+        >
+      </div>
+      <p id="msg" role="status">Your report is sent to Anthropic's API to be read. This app keeps no copy.</p>
+    </header>
+    <main id="out" hidden></main>
+    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
