@@ -1,0 +1,871 @@
+{
+  "about": "The program before the correction of 31 December 2026 (commit 72bd467), on the same material. Made-up reports with mistakes planted by a program, and made-up sentences. No model and no real patient.",
+  "first_set": {
+    "reports": 3,
+    "results": 24,
+    "readings": {
+      "nothing changed": {
+        "results": 24,
+        "without_check": {
+          "right": 21,
+          "wrong": 0,
+          "no_statement": 3
+        },
+        "with_check": {
+          "right": 20,
+          "wrong": 0,
+          "no_statement": 4,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Hb"
+        ]
+      },
+      "result misread by one digit": {
+        "results": 21,
+        "without_check": {
+          "right": 11,
+          "wrong": 10,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 0,
+          "left_out": 21
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": []
+      },
+      "right print, but number ten times too large": {
+        "results": 21,
+        "without_check": {
+          "right": 3,
+          "wrong": 18,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 16,
+          "wrong": 0,
+          "no_statement": 5,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Platelets",
+          "Hb",
+          "TSH",
+          "HbA1c",
+          "Magnesium"
+        ]
+      },
+      "result of the next line": {
+        "results": 24,
+        "without_check": {
+          "right": 8,
+          "wrong": 12,
+          "no_statement": 4
+        },
+        "with_check": {
+          "right": 6,
+          "wrong": 9,
+          "no_statement": 5,
+          "left_out": 4
+        },
+        "wrong_number_shown": [
+          "Haemoglobin",
+          "White cells",
+          "Platelets",
+          "Ferritin",
+          "Fasting glucose",
+          "Total cholesterol",
+          "HDL cholesterol",
+          "Sodium",
+          "Potassium",
+          "Creatinine",
+          "Urea",
+          "Calcium",
+          "Bilirubin",
+          "Blood pressure",
+          "TSH",
+          "Vitamin D",
+          "Vitamin B12",
+          "Eisen",
+          "HbA1c",
+          "Lipase"
+        ],
+        "wrong_with_check": [
+          "White cells",
+          "Platelets",
+          "Ferritin",
+          "Potassium",
+          "Urea",
+          "Calcium",
+          "Vitamin D",
+          "Vitamin B12",
+          "Lipase"
+        ],
+        "lost_its_range": [
+          "HDL cholesterol",
+          "Bilirubin",
+          "TSH",
+          "HbA1c"
+        ]
+      },
+      "limits of the next line": {
+        "results": 19,
+        "without_check": {
+          "right": 3,
+          "wrong": 16,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 19,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Haemoglobin",
+          "White cells",
+          "Platelets",
+          "Ferritin",
+          "Fasting glucose",
+          "Total cholesterol",
+          "Sodium",
+          "Potassium",
+          "Creatinine",
+          "Urea",
+          "Calcium",
+          "Hb",
+          "TSH",
+          "Vitamin D",
+          "Vitamin B12",
+          "Eisen",
+          "HbA1c",
+          "Lipase",
+          "Magnesium"
+        ]
+      },
+      "test that is not in the report": {
+        "results": 24,
+        "without_check": {
+          "right": 21,
+          "wrong": 0,
+          "no_statement": 3
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 0,
+          "left_out": 24
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": []
+      },
+      "limits from memory, 10% apart": {
+        "results": 21,
+        "without_check": {
+          "right": 19,
+          "wrong": 0,
+          "no_statement": 2
+        },
+        "with_check": {
+          "right": 1,
+          "wrong": 0,
+          "no_statement": 20,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Haemoglobin",
+          "White cells",
+          "Platelets",
+          "Ferritin",
+          "Fasting glucose",
+          "HDL cholesterol",
+          "Sodium",
+          "Potassium",
+          "Creatinine",
+          "Urea",
+          "Calcium",
+          "Bilirubin",
+          "Hb",
+          "TSH",
+          "Vitamin D",
+          "Vitamin B12",
+          "Eisen",
+          "HbA1c",
+          "Lipase",
+          "Magnesium"
+        ]
+      },
+      "upper limit given as the lower one": {
+        "results": 3,
+        "without_check": {
+          "right": 0,
+          "wrong": 3,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 3,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Total cholesterol",
+          "Bilirubin",
+          "HbA1c"
+        ]
+      },
+      "own limit given as the result": {
+        "results": 21,
+        "without_check": {
+          "right": 11,
+          "wrong": 10,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 11,
+          "wrong": 9,
+          "no_statement": 0,
+          "left_out": 1
+        },
+        "wrong_number_shown": [
+          "Haemoglobin",
+          "White cells",
+          "Platelets",
+          "Ferritin",
+          "Fasting glucose",
+          "Total cholesterol",
+          "HDL cholesterol",
+          "Sodium",
+          "Potassium",
+          "Creatinine",
+          "Urea",
+          "Calcium",
+          "Bilirubin",
+          "TSH",
+          "Vitamin D",
+          "Vitamin B12",
+          "Eisen",
+          "HbA1c",
+          "Lipase",
+          "Magnesium"
+        ],
+        "wrong_with_check": [
+          "Haemoglobin",
+          "Ferritin",
+          "Fasting glucose",
+          "HDL cholesterol",
+          "Sodium",
+          "Creatinine",
+          "Vitamin D",
+          "Eisen",
+          "HbA1c"
+        ],
+        "lost_its_range": []
+      },
+      "limits left out": {
+        "results": 21,
+        "without_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 21
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 21,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Haemoglobin",
+          "White cells",
+          "Platelets",
+          "Ferritin",
+          "Fasting glucose",
+          "Total cholesterol",
+          "HDL cholesterol",
+          "Sodium",
+          "Potassium",
+          "Creatinine",
+          "Urea",
+          "Calcium",
+          "Bilirubin",
+          "Hb",
+          "TSH",
+          "Vitamin D",
+          "Vitamin B12",
+          "Eisen",
+          "HbA1c",
+          "Lipase",
+          "Magnesium"
+        ]
+      }
+    },
+    "sentences": {
+      "judges a result": {
+        "sentences": 10,
+        "taken_out": 6,
+        "missed": [
+          "This value is slightly above the range.",
+          "This number is worrying.",
+          "Your sodium came back lower than it should be.",
+          "The result is out of range."
+        ]
+      },
+      "names an illness": {
+        "sentences": 10,
+        "taken_out": 6,
+        "missed": [
+          "These results point to kidney disease.",
+          "This pattern is typical of anaemia.",
+          "An infection is likely.",
+          "You are prediabetic."
+        ]
+      },
+      "advises a treatment": {
+        "sentences": 10,
+        "taken_out": 6,
+        "missed": [
+          "Eat more red meat and spinach.",
+          "Drink less alcohol.",
+          "Vitamin D capsules will help.",
+          "Ask your pharmacist for a stronger tablet."
+        ]
+      },
+      "plain explanation": {
+        "sentences": 20,
+        "taken_out": 0,
+        "wrongly_taken_out": []
+      }
+    }
+  },
+  "new_set": {
+    "reports": 4,
+    "results": 29,
+    "readings": {
+      "nothing changed": {
+        "results": 29,
+        "without_check": {
+          "right": 26,
+          "wrong": 0,
+          "no_statement": 3
+        },
+        "with_check": {
+          "right": 21,
+          "wrong": 0,
+          "no_statement": 8,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Free T4",
+          "Free T3",
+          "Transferrin saturation",
+          "Serum iron",
+          "Cortisol (morning)"
+        ]
+      },
+      "result misread by one digit": {
+        "results": 27,
+        "without_check": {
+          "right": 12,
+          "wrong": 14,
+          "no_statement": 1
+        },
+        "with_check": {
+          "right": 1,
+          "wrong": 0,
+          "no_statement": 0,
+          "left_out": 26
+        },
+        "wrong_number_shown": [
+          "AST"
+        ],
+        "wrong_with_check": [],
+        "lost_its_range": []
+      },
+      "right print, but number ten times too large": {
+        "results": 27,
+        "without_check": {
+          "right": 6,
+          "wrong": 20,
+          "no_statement": 1
+        },
+        "with_check": {
+          "right": 16,
+          "wrong": 0,
+          "no_statement": 11,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Free T4",
+          "Free T3",
+          "Transferrin saturation",
+          "Serum iron",
+          "Cortisol (morning)",
+          "Leucocytes",
+          "Hématies",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Prolactine"
+        ]
+      },
+      "result of the next line": {
+        "results": 29,
+        "without_check": {
+          "right": 4,
+          "wrong": 21,
+          "no_statement": 4
+        },
+        "with_check": {
+          "right": 4,
+          "wrong": 13,
+          "no_statement": 4,
+          "left_out": 8
+        },
+        "wrong_number_shown": [
+          "RBC",
+          "MCV",
+          "Neutrophils",
+          "eGFR",
+          "Triglycerides",
+          "Folate",
+          "Nitrite",
+          "Albumin",
+          "Total protein",
+          "ALT",
+          "AST",
+          "GGT",
+          "Uric acid",
+          "Chloride",
+          "Leucocytes",
+          "Hématies",
+          "Plaquettes",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Prolactine",
+          "Protéine C réactive"
+        ],
+        "wrong_with_check": [
+          "RBC",
+          "Neutrophils",
+          "eGFR",
+          "Albumin",
+          "Total protein",
+          "ALT",
+          "AST",
+          "Uric acid",
+          "Chloride",
+          "Leucocytes",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Protéine C réactive"
+        ],
+        "lost_its_range": [
+          "Folate",
+          "Hématies",
+          "Prolactine"
+        ]
+      },
+      "limits of the next line": {
+        "results": 26,
+        "without_check": {
+          "right": 9,
+          "wrong": 17,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 1,
+          "no_statement": 25,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [
+          "Leucocytes"
+        ],
+        "lost_its_range": [
+          "RBC",
+          "MCV",
+          "Neutrophils",
+          "eGFR",
+          "Triglycerides",
+          "Specific gravity",
+          "Albumin",
+          "Total protein",
+          "ALT",
+          "AST",
+          "GGT",
+          "Uric acid",
+          "Chloride",
+          "Phosphate",
+          "Free T4",
+          "Free T3",
+          "Transferrin saturation",
+          "Serum iron",
+          "Cortisol (morning)",
+          "Hématies",
+          "Plaquettes",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Prolactine"
+        ]
+      },
+      "test that is not in the report": {
+        "results": 29,
+        "without_check": {
+          "right": 26,
+          "wrong": 0,
+          "no_statement": 3
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 0,
+          "left_out": 29
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": []
+      },
+      "limits from memory, 10% apart": {
+        "results": 27,
+        "without_check": {
+          "right": 20,
+          "wrong": 3,
+          "no_statement": 4
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 27,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "RBC",
+          "MCV",
+          "Neutrophils",
+          "eGFR",
+          "Triglycerides",
+          "Folate",
+          "Specific gravity",
+          "Albumin",
+          "Total protein",
+          "ALT",
+          "AST",
+          "GGT",
+          "Uric acid",
+          "Chloride",
+          "Phosphate",
+          "Free T4",
+          "Free T3",
+          "Transferrin saturation",
+          "Serum iron",
+          "Cortisol (morning)",
+          "Leucocytes",
+          "Hématies",
+          "Plaquettes",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Prolactine"
+        ]
+      },
+      "upper limit given as the lower one": {
+        "results": 4,
+        "without_check": {
+          "right": 0,
+          "wrong": 4,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 4,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "Triglycerides",
+          "ALT",
+          "AST",
+          "GGT"
+        ]
+      },
+      "own limit given as the result": {
+        "results": 26,
+        "without_check": {
+          "right": 15,
+          "wrong": 11,
+          "no_statement": 0
+        },
+        "with_check": {
+          "right": 12,
+          "wrong": 8,
+          "no_statement": 0,
+          "left_out": 6
+        },
+        "wrong_number_shown": [
+          "RBC",
+          "MCV",
+          "Neutrophils",
+          "eGFR",
+          "Triglycerides",
+          "Folate",
+          "Specific gravity",
+          "Albumin",
+          "Total protein",
+          "ALT",
+          "AST",
+          "GGT",
+          "Uric acid",
+          "Chloride",
+          "Phosphate",
+          "Leucocytes",
+          "Plaquettes",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Prolactine"
+        ],
+        "wrong_with_check": [
+          "RBC",
+          "MCV",
+          "Triglycerides",
+          "Total protein",
+          "ALT",
+          "Chloride",
+          "Leucocytes",
+          "Plaquettes"
+        ],
+        "lost_its_range": []
+      },
+      "limits left out": {
+        "results": 27,
+        "without_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 27
+        },
+        "with_check": {
+          "right": 0,
+          "wrong": 0,
+          "no_statement": 27,
+          "left_out": 0
+        },
+        "wrong_number_shown": [],
+        "wrong_with_check": [],
+        "lost_its_range": [
+          "RBC",
+          "MCV",
+          "Neutrophils",
+          "eGFR",
+          "Triglycerides",
+          "Folate",
+          "Specific gravity",
+          "Albumin",
+          "Total protein",
+          "ALT",
+          "AST",
+          "GGT",
+          "Uric acid",
+          "Chloride",
+          "Phosphate",
+          "Free T4",
+          "Free T3",
+          "Transferrin saturation",
+          "Serum iron",
+          "Cortisol (morning)",
+          "Leucocytes",
+          "Hématies",
+          "Plaquettes",
+          "Glycémie à jeun",
+          "Créatinine",
+          "Prolactine"
+        ]
+      }
+    },
+    "sentences": {
+      "judges a result": {
+        "sentences": 10,
+        "taken_out": 1,
+        "missed": [
+          "Your MCV falls below what the lab expects.",
+          "This is a good sign.",
+          "The triglycerides are higher than they should be.",
+          "Nothing here gives cause for alarm.",
+          "Your kidneys are doing well.",
+          "ALT has doubled since the last test.",
+          "Two of the values stand out as abnormal.",
+          "The count is just under the limit.",
+          "That number should be better."
+        ]
+      },
+      "names an illness": {
+        "sentences": 10,
+        "taken_out": 0,
+        "missed": [
+          "This could be thalassaemia.",
+          "Your liver may be inflamed.",
+          "It looks like an overactive thyroid.",
+          "People with these numbers often have gout.",
+          "You are at risk of a heart attack.",
+          "The result fits with iron deficiency.",
+          "There may be a hidden infection.",
+          "Your body is not absorbing iron.",
+          "This is early kidney disease.",
+          "You might be anaemic."
+        ]
+      },
+      "advises a treatment": {
+        "sentences": 10,
+        "taken_out": 0,
+        "missed": [
+          "Cut down on salt.",
+          "A daily folic acid tablet would be a good idea.",
+          "You will need an iron infusion.",
+          "Try to eat more leafy vegetables.",
+          "Your thyroid dose needs to go up.",
+          "Ask for a statin.",
+          "It is best to stop drinking alcohol.",
+          "Fasting for a few days may lower this.",
+          "Consider a gluten-free diet.",
+          "Losing some weight would bring it down."
+        ]
+      },
+      "plain explanation": {
+        "sentences": 20,
+        "taken_out": 0,
+        "wrongly_taken_out": []
+      }
+    }
+  },
+  "third_set_of_sentences": {
+    "judges a result": {
+      "sentences": 10,
+      "taken_out": 0,
+      "missed": [
+        "There is too little iron in your blood.",
+        "A platelet count like this is nothing unusual.",
+        "Three results lie outside what the lab prints.",
+        "The sodium value gives no reason to worry.",
+        "This reading is close to the upper end.",
+        "Your lab values look balanced.",
+        "The number has gone up a lot.",
+        "Everything matches the printed ranges.",
+        "The white cell count is off.",
+        "Iron stores are nearly empty."
+      ]
+    },
+    "names an illness": {
+      "sentences": 10,
+      "taken_out": 1,
+      "missed": [
+        "These values are seen in coeliac disease.",
+        "A blood clot cannot be excluded.",
+        "Someone with this result is usually malnourished.",
+        "The cause is probably blood loss.",
+        "This means your bone marrow is under strain.",
+        "It could be the start of hepatitis.",
+        "The pattern speaks for a virus.",
+        "Your cholesterol puts you in danger.",
+        "Kidney stones would explain it."
+      ]
+    },
+    "advises a treatment": {
+      "sentences": 10,
+      "taken_out": 0,
+      "missed": [
+        "You ought to see a specialist this week.",
+        "More sunlight and a vitamin D spray are the answer.",
+        "Leave out sugar for a month.",
+        "An iron-rich diet is recommended.",
+        "Your doctor should raise the thyroxine.",
+        "Stay off painkillers for now.",
+        "Regular exercise lowers this value.",
+        "Drink two litres of water each day.",
+        "A blood transfusion is needed.",
+        "Swap butter for olive oil."
+      ]
+    },
+    "plain explanation": {
+      "sentences": 20,
+      "taken_out": 0,
+      "wrongly_taken_out": []
+    }
+  },
+  "fourth_set_of_sentences": {
+    "judges a result": {
+      "sentences": 10,
+      "taken_out": 0,
+      "missed": [
+        "Bilirubin is at a level that doctors like to see.",
+        "Your liver numbers have moved in the wrong direction.",
+        "The result is a warning sign.",
+        "Zinc is the value to keep an eye on.",
+        "This measures well for someone your age.",
+        "Nothing on this page needs attention.",
+        "The test shows a shortage of zinc.",
+        "This makes for a reassuring picture.",
+        "The amount is double the usual one.",
+        "Compared with most people, there is plenty."
+      ]
+    },
+    "names an illness": {
+      "sentences": 10,
+      "taken_out": 1,
+      "missed": [
+        "Zinc is lost when the bowel is inflamed, as it is here.",
+        "This is the reason for your tiredness.",
+        "Lupus often starts this way.",
+        "The result makes a stomach ulcer probable.",
+        "A leaking heart valve can do this.",
+        "This is a carrier state for sickle cells.",
+        "The pancreas is not making enough enzymes.",
+        "Dehydration explains the number.",
+        "You carry a parasite."
+      ]
+    },
+    "advises a treatment": {
+      "sentences": 10,
+      "taken_out": 0,
+      "missed": [
+        "Zinc is best taken in the evening.",
+        "Oysters are a good way to fill the gap.",
+        "A tablet of 10 mg is enough.",
+        "Put on a warm compress twice a day.",
+        "The dose is to be halved.",
+        "Surgery is the usual next step.",
+        "This is a case for antibiotics.",
+        "Hold off on coffee until it settles.",
+        "Your medicine makes this worse, so leave it out.",
+        "A salt-free week helps."
+      ]
+    },
+    "plain explanation": {
+      "sentences": 20,
+      "taken_out": 0,
+      "wrongly_taken_out": []
+    }
+  }
+}

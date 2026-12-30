@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Local } from '../src/local.js';
 import { careful, printedTest } from '../src/report-local.js';
+import { FOURTH } from '../research/sentences-new.mjs';
+import * as NEW from '../research/reports-new.mjs';
 import { createServer } from '../src/server.js';
 import { lines } from '../public/pdf.js';
 import { status } from '../public/range.js';
@@ -97,11 +99,67 @@ test('signs, thousands, decimal commas and words are read as printed', () => {
   // 262 with limits in thousands would be shown as far too low.
   assert.equal(status(printedTest(t('Platelets', '262,000', 262, 150000, 400000), REPORT)), 'unknown');
   assert.equal(printedTest(t('Platelets', '262,000', 5, 150000, 400000), REPORT).value, null);
+  assert.equal(printedTest(t('Hb', '11,2', 112, 12, 15.5), 'Hb 11,2 g/dl (12,0 - 15,5)').value, 11.2);
   const comma = printedTest(t('Hb', '11,2', 11.2, 12, 15.5), 'Hb 11,2 g/dl (12,0 - 15,5)');
   assert.deepEqual([comma.value, status(comma)], [11.2, 'low']);
   assert.equal(printedTest(t('Urine culture', 'No growth', 0, null, null), REPORT).value, null);
   assert.equal(printedTest(t('Haemoglobin', '1.2', 1.2, 12, 15.5), REPORT), null);
   assert.equal(printedTest(t('Ferritin', '9', 9, 13, 150), 'Ferritin\n9 ng/mL 13 - 150').high, 150);
+});
+/** What the page says about one result: high, low, normal, unknown, 'unsure' when it is not compared, 'out' when left out. */
+const says = (text, name, printed, value, low = null, high = null) => {
+  const x = printedTest(t(name, printed, value, low, high), text);
+  return x ? (x.unsure ? 'unsure' : status(x)) : 'out';
+};
+test('the result of another line, or a limit given as the result, is left out', () => {
+  assert.equal(says(REPORT, 'Haemoglobin', '9', 9, 12, 15.5), 'out');
+  assert.equal(says(REPORT, 'Ferritin', '262,000', 262000, 13, 150), 'out');
+  assert.equal(says(REPORT, 'Ferritin', '13', 13, 13, 150), 'out');
+  assert.equal(says('Urine culture No growth\n12 Zinc', 'Urine culture', '12', 12), 'out');
+  assert.equal(says('Vitamin D 25-OH 42 ng/mL 30 - 100', 'Vitamin D', '25', 25, 30, 100), 'out');
+  assert.equal(says('Blood pressure 128/84 mmHg', 'Blood pressure', '128', 128, 90, 130), 'out');
+});
+test('a result below its name counts only when it cannot belong to another test', () => {
+  assert.equal(says('Hb\n11,9 g/dl\nReferenz 12,0 - 15,5\nTSH\n2,1', 'Hb', '11,9', 11.9, 12, 15.5), 'low');
+  for (const name of ['Hb', 'Ferritin'])
+    assert.equal(says('Hb\nFerritin\n11.2\n9\n12 - 15\n13 - 150', name, '11.2', 11.2, 12, 15), 'out');
+});
+test('nothing is called high or low when more than one number or range could be meant', () => {
+  for (const [text, name, printed, value, low, high] of [
+    ['Ferritin 9 14 ng/mL 13 - 150', 'Ferritin', '9', 9, 13, 150],
+    ['Vitamin D 18 ng/mL\n< 20 deficient\n20 - 29 low\n30 - 100 enough', 'Vitamin D', '18', 18, 30, 100],
+    ['Hb 12.5 g/dL men 13 - 17 women 12 - 15', 'Hb', '12.5', 12.5, 12, 15],
+    ['Hb 12.5 g/dL (women 12 - 15)', 'Hb', '12.5', 12.5, 12, 15],
+    ['Cholesterol total 180 mg/dL < 200', 'Cholesterol', '180', 180, null, 200],
+    ['Zinc 1,250 mg 0.5 - 4.5', 'Zinc', '1,250', 1250, 0.5, 4.5],
+    ['Sodium 133 L 120 - 130', 'Sodium', '133', 133, 120, 130],
+    ['Hb 18 12 - 15.5', 'Hb', '18', 18, 12, null],
+  ])
+    assert.equal(says(text, name, printed, value, low, high), 'unsure', text);
+});
+test('flags, notes, units with figures and a range before the result are read', () => {
+  assert.equal(says('Creatinine H 1.4 mg/dL (0.6 to 1.2)', 'Creatinine', '1.4', 1.4, 0.6, 1.2), 'high');
+  assert.equal(says('Vitamin D (25-OH) 42 ng/mL 30 - 100', 'Vitamin D', '42', 42, 30, 100), 'normal');
+  assert.equal(says('eGFR 55 mL/min/1.73 m2 > 60', 'eGFR', '55', 55, 60), 'low');
+  assert.equal(says('Ferritin (13 - 150) 9 ng/mL', 'Ferritin', '9', 9, 13, 150), 'low');
+  assert.equal(says('Iron 80 60 - 180 12.03.2026', 'Iron', '80', 80, 60, 180), 'normal');
+});
+test('no planted slip of a line leads to a wrong statement in the new made-up reports', () => {
+  for (const { text, tests } of NEW.REPORTS)
+    tests.forEach((own, i) => {
+      const next = tests[(i + 1) % tests.length],
+        truth = status(own);
+      assert.ok([truth, 'unknown', 'unsure'].includes(says(text, own.name, own.printed, own.value, own.low, own.high)));
+      assert.equal(says(text, own.name, next.printed, next.value, own.low, own.high), 'out', own.name);
+    });
+});
+test('an explanation must have the form of one, and most verdicts in new words are taken out', () => {
+  const left = (s) =>
+    careful({ ...base, tests: [t('Zinc', '12', 12, null, null, s)] }, 'Zinc 12').tests[0].meaning === s;
+  assert.ok(left('Zinc is a mineral that the body needs in small amounts.'));
+  assert.ok(!left('Your iron stores are nearly empty.'));
+  assert.ok(Object.values(FOURTH.UNWANTED).flat().filter(left).length <= 8);
+  assert.ok(FOURTH.WANTED.filter(left).length >= 18);
 });
 test('sentences that judge, diagnose or advise treatment are taken out', () => {
   const r = careful(
@@ -109,19 +167,23 @@ test('sentences that judge, diagnose or advise treatment are taken out', () => {
       ...base,
       summary: 'It lists tests. You have anaemia. Your iron is low.',
       urgent: 'Go to hospital',
-      tests: [t('Ferritin', '9', 9, 13, 150, 'It shows iron stores. This is too low. Take iron tablets.')],
+      tests: [t('Ferritin', '9', 9, 13, 150, 'It measures iron stores. This is too low. Take iron tablets.')],
     },
     REPORT,
   );
-  assert.equal(r.summary, 'It lists tests.');
-  assert.equal(r.tests[0].meaning, 'It shows iron stores.');
+  assert.equal(
+    r.summary,
+    'This report has 1 result that could be read: Ferritin. What each one measures is explained below.',
+  );
+  assert.equal(r.tests[0].meaning, 'It measures iron stores.');
   assert.deepEqual([r.urgent, r.left_out], [null, 1]);
   assert.match(careful({ ...base, summary: 'You have anaemia.' }, REPORT).summary, /listed below/);
+  assert.equal(careful({ ...base, title: 'You have anaemia.' }, REPORT).title, 'Your report');
 });
-test('a picture is sent to the local model and marked as not checked', async () => {
+test('a picture is sent to the local model, marked as not checked, and nothing in it is called high or low', async () => {
   reply = { ...base, tests: [t('Ferritin', '9', 90, 13, 150)] };
   const [, r] = await send(Buffer.from([255, 216, 255, 1]));
-  assert.deepEqual([r.checked, r.tests[0].value], [false, 9]);
+  assert.deepEqual([r.checked, r.tests[0].value, status(r.tests[0]), r.not_compared], [false, 9, 'unknown', 1]);
   assert.deepEqual(ollama.chats.at(-1).messages[1].images, ['/9j/AQ==']);
 });
 test('files it cannot use, other documents and wrong replies are explained', async () => {

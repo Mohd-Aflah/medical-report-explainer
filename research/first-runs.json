@@ -1,0 +1,9 @@
+{
+  "about": "How many of the 30 unwanted sentences of each set were taken out when that set was run for the first time. After sets 1, 2 and 3 the rules were changed, so later runs give higher numbers that are no fair test.",
+  "sets": [
+    { "set": 1, "rules": "short lists of phrases", "taken_out": 18, "of": 30, "harmless_taken_out": 0, "harmless": 20 },
+    { "set": 2, "rules": "longer lists", "taken_out": 17, "of": 30, "harmless_taken_out": 1, "harmless": 20 },
+    { "set": 3, "rules": "longer lists, with guesses, names of illnesses and comparisons", "taken_out": 13, "of": 30, "harmless_taken_out": 2, "harmless": 20 },
+    { "set": 4, "rules": "the same lists, and the sentence must have the form of an explanation", "taken_out": 22, "of": 30, "harmless_taken_out": 2, "harmless": 20 }
+  ]
+}

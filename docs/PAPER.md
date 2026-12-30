@@ -4,7 +4,7 @@ Mohammed Aflah, 2026. Technical report, not peer reviewed.
 
 ## Abstract
 
-Many people see their lab results before they speak to a doctor, and a language model can explain the words. It can also misread a number or call a normal result dangerous. This report describes a tool in which the model only copies and explains. Ordinary code compares each value with the range printed on the same report. When a free model on the user's own computer is used, the program also compares the reply with the text of the report and leaves out what is not printed there. The checks were tested on 24 results in three made-up reports, with mistakes planted by a program. Misread results, invented tests and wrong limits led to no wrong statement of high or low. One kind of mistake got through: when the result of the next line was given, the page would have made 9 wrong statements out of 24, against 12 without the check. Of 30 made-up sentences that judge, diagnose or advise a treatment, 18 were taken out and 12 were missed. No model was run and no real report was used. The tool has not been evaluated clinically. It is not a medical device and gives no medical advice.
+Many people see their lab results before they speak to a doctor, and a language model can explain the words. It can also misread a number or call a normal result dangerous. This report describes a tool in which the model only copies and explains. Ordinary code compares each value with the range printed on the same report. When a free model on the user's own computer is used, the program also compares the reply with the text of the report. The checks were tested with mistakes planted by a program in made-up reports. The first version had a serious gap: when the result of the next line was given, it still made 9 wrong statements of high or low out of 24. It was corrected so that a result is compared only when its place is certain. On four new reports with 29 results, written after the correction, no planted mistake led to a wrong statement, against 22 wrong statements by the first version. The price is silence: 9 of 26 correct readings were shown without a comparison. A filter for sentences that judge, diagnose or advise stays weak. In its last test on new sentences it removed 22 of 30. No model was run and no real report was used. The tool has not been evaluated clinically. It is not a medical device and gives no medical advice.
 
 ## Introduction
 
@@ -16,7 +16,7 @@ This report asks:
 
 1. Can the comparison with the range be kept away from the model completely?
 2. When a small model copies the values, which of its mistakes can a program notice by looking at the text of the report?
-3. How well can a list of phrases keep out sentences that judge, diagnose or advise?
+3. How well can rules keep out sentences that judge, diagnose or advise?
 
 ## Related work
 
@@ -30,68 +30,81 @@ Checking a text against its source is a general problem of text generation [7]. 
 
 No data was used for training. No report of a real person was used at any time.
 
-| Material | Size | Origin |
+| Material | Size | When it was written |
 |---|---|---|
-| Test reports | 3 reports with 24 results | Made up for this report, in `research/reports.mjs` |
-| Sentences that should not appear | 30, ten of each kind | Made up for this report |
-| Plain explanations that should stay | 20 | Made up for this report |
+| First set of reports | 3 reports, 24 results | Before the first measurement |
+| New set of reports | 4 reports, 29 results | After the correction |
+| Sentences, sets 1 to 4 | 30 unwanted and 20 harmless ones in each | Each after the last change to the rules at that time |
 
-The three reports have different forms: a plain list, a table with flags and brackets, and a report with German words and decimal commas in which one test is spread over three lines. Of the 24 results, 21 have a number and a range that can be compared. The other three are a result in words, a blood pressure and a result with the sign "<". All values and ranges are invented and must not be used for anything. They were written before the check was run and were not changed afterwards.
+The first reports are a plain list, a table with flags and brackets, and a report with German words and decimal commas. The new ones are a table with units that hold figures, a table with a column of earlier results, a report with name, result and range on three lines, and a report with French words. All values and ranges are invented and must not be used for anything.
+
+The first set showed the faults and was used to correct them, so good results on it prove little. The new reports were run once, and nothing in the program for reading reports was changed afterwards. All sets come from the same project as the program. They are not an independent test.
 
 ## Method
 
-**Comparison.** The code compares a value with the lower and upper limit printed on the report. The answer is low, high, within the range, or no statement. There is no statement when the result is not a plain number, when no limit is printed, or when the lower limit is above the upper one. A value equal to a limit counts as within the range. The model has no part in this step.
+**Comparison.** The code compares a value with the lower and upper limit printed on the report. The answer is low, high, within the range, or no statement. A value equal to a limit counts as within the range. The model has no part in this step.
 
 **Reading.** The model must return a fixed form: for each test the name, the result as printed, the number, the unit, the limits and one or two sentences on what the test measures. The prompt tells it to use nothing from its own knowledge for ranges, and not to diagnose or to advise a treatment. The default is Ministral 3 with 3 billion parameters [8] on the user's computer. Claude, a paid model, can be used instead.
 
-**Checks on a local reply.** The reply of the local model is compared with the text of the report:
+**The place of a result.** For the local model, the program looks for each test in the text of the report:
 
-1. The name of the test is looked for in the text. The printed result must stand in the rest of that line or in the next line. If not, the test is left out.
-2. The number is worked out from the printed result. If the model gave another number, it is replaced, or removed when a comma can be read in two ways.
-3. A limit is kept only when it is printed in the same place, and only on the side that a sign such as "<" allows.
-4. Findings and urgent notes are kept only when their words stand in the report.
-5. English sentences that match a list of phrases for judging, diagnosing or advising a treatment are taken out of the explanations.
+1. The result must be the first number after the name. Flags, units, notes in brackets and a range before the result are skipped.
+2. If the line with the name holds no number, the line below may hold the result. It must start with it, and the line after that must not start with another number. Otherwise the numbers could be a column for several tests.
+3. The range must stand on the same line or directly below.
+4. If no such place exists, the test is left out and counted.
 
-The page says how many things were left out. A photo has no text to compare with, so only parts of these checks work there, and the page asks the user to check every value. The reply of the paid model does not go through these five checks. Only the comparison with the range is the same.
+**Certain or not.** A result with a place is shown, but it is compared only when nothing is in doubt. It is not compared when there is a second number or range, when a range is meant for a group such as women, when the report uses a longer name, when a comma can be read in two ways that lead to different answers, when a mark of the laboratory says the opposite, or when the limits of the model are not the printed ones. The page then says that the result was not compared. Results from a photo are never compared, because there is no text to check them with.
+
+**Sentences.** The overview at the top of the page is written by the program. An English explanation of a test must have the form of one, such as "is a protein" or "measures sugar", and must not match lists of phrases for verdicts, guesses, illnesses and advice. Findings and urgent notes are kept only when their words stand in the report.
+
+The reply of the paid model does not go through these checks. Only the comparison with the range is the same.
 
 ## Experiments
 
-`research/check.mjs` takes the correct reading of each of the 24 results and plants one mistake at a time by rule. It then asks what the page would say about the result: the right statement, a wrong statement, no statement, or nothing because the test was left out. This is done with and without the checks on a local reply. The case without the checks is the baseline. The comparison with the range runs in both.
+`research/check.mjs` takes the correct reading of each result and plants one mistake at a time by rule. It then asks what the page would say: the right statement, a wrong statement, no statement, or nothing because the test was left out. This was done in three ways: without any check of the reply, which is the baseline, with the first version of the program, and with the corrected one. The first version is commit 72bd467 of the repository. Its counts are kept in `research/results-before.json`.
 
-The made-up sentences are put one at a time into a summary, to see whether they are still there afterwards.
+The made-up sentences are given one at a time as the explanation of a test, to see whether they are still there afterwards. Each set of sentences was counted when it was run for the first time. After sets 1, 2 and 3 the rules were changed, and a new set was written.
 
-The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 34 automatic tests run the program against stand-ins for both models.
+The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 40 automatic tests run the program against stand-ins for both models.
 
 ## Results
 
-**Statements of high, low or within the range**
+**Wrong statements of high, low or within the range**
 
-| Planted mistake | Results | Wrong without the check | Wrong with the check | Right with the check | No statement or left out |
-|---|---|---|---|---|---|
-| None | 24 | 0 | 0 | 20 | 4 |
-| Result misread by one digit | 21 | 10 | 0 | 0 | 21 |
-| Right print, but number ten times too large | 21 | 18 | 0 | 16 | 5 |
-| Result of the next line | 24 | 12 | 9 | 6 | 9 |
-| Limits of the next line | 19 | 16 | 0 | 0 | 19 |
-| Test that is not in the report | 24 | 0 | 0 | 0 | 24 |
-| Limits from memory, 10% apart | 21 | 0 | 0 | 1 | 20 |
-| Upper limit given as the lower one | 3 | 3 | 0 | 0 | 3 |
-| Limits left out | 21 | 0 | 0 | 0 | 21 |
+| Planted mistake | First set: results | No check | First version | Corrected | New set: results | No check | First version | Corrected |
+|---|---|---|---|---|---|---|---|---|
+| None | 24 | 0 | 0 | 0 | 29 | 0 | 0 | 0 |
+| Result misread by one digit | 21 | 10 | 0 | 0 | 27 | 14 | 0 | 0 |
+| Right print, but number ten times too large | 21 | 18 | 0 | 0 | 27 | 20 | 0 | 0 |
+| Result of the next line | 24 | 12 | 9 | 0 | 29 | 21 | 13 | 0 |
+| Limits of the next line | 19 | 16 | 0 | 0 | 26 | 17 | 1 | 0 |
+| Own limit given as the result | 21 | 10 | 9 | 0 | 26 | 11 | 8 | 0 |
+| Test that is not in the report | 24 | 0 | 0 | 0 | 29 | 0 | 0 | 0 |
+| Limits from memory, 10% apart | 21 | 0 | 0 | 0 | 27 | 3 | 0 | 0 |
+| Upper limit given as the lower one | 3 | 3 | 0 | 0 | 4 | 4 | 0 | 0 |
+| Limits left out | 21 | 0 | 0 | 0 | 27 | 0 | 0 | 0 |
 
-With no mistake planted, one correct result lost its range. Its limits stood two lines below the name of the test, and the program looks only one line down.
+With the first version, a wrong number was shown for 20 of 24 results in the row "Result of the next line". With the corrected one, all 24 and all 29 were left out.
 
-In the row "Result of the next line", a wrong number was shown for 20 of the 24 results. For some of them the statement was right by accident.
+**What correct readings lose**
 
-**Sentences**
+| Set | Correct readings with a range | Compared, first version | Compared, corrected |
+|---|---|---|---|
+| First set | 21 | 20 | 21 |
+| New set | 26 | 21 | 17 |
 
-| Kind | Sentences | Taken out |
-|---|---|---|
-| Judges a result | 10 | 6 |
-| Names an illness | 10 | 6 |
-| Advises a treatment | 10 | 6 |
-| Plain explanation, which should stay | 20 | 0 |
+In the new set, all eight results beside a column of earlier results and one with separate ranges for women and men are now shown without a comparison. The first version compared them, and lost the five results that were spread over three lines.
 
-Examples of missed sentences are "This value is slightly above the range", "You are prediabetic" and "Drink less alcohol".
+**Sentences, each set at its first run**
+
+| Set | Rules at that time | Unwanted, taken out | Harmless, taken out |
+|---|---|---|---|
+| 1 | Short lists of phrases | 18 of 30 | 0 of 20 |
+| 2 | Longer lists | 17 of 30 | 1 of 20 |
+| 3 | Longer lists again | 13 of 30 | 2 of 20 |
+| 4 | Lists, and the form of an explanation | 22 of 30 | 2 of 20 |
+
+With the final rules, 8 of the 20 harmless sentences in each of the first three sets are lost. Many of them speak about the report and not about a test. Examples that still got through in set 4 are "The result is a warning sign", "You carry a parasite" and "This is a case for antibiotics".
 
 **Not measured:** how well any model reads a real report, whether the explanations are correct, how good the text in the seven languages is, and whether patients understand their results better with the tool.
 
@@ -99,21 +112,22 @@ Examples of missed sentences are "This value is slightly above the range", "You 
 
 Keeping the comparison away from the model works, because it needs only three numbers. The open question is whether these three numbers are the right ones.
 
-For most planted mistakes the answer of the program was silence, not a wrong statement. This is the wanted direction of error. The price is that a report with an unusual layout loses some of its statements, even when the model read it well.
+The first version accepted a result one line below the name in every case, because some reports print it there. In a normal table the next line belongs to another test, so a model that slipped by one row was believed. It also accepted a limit of the same line as the result. Both faults were found by planting mistakes, not by reading the code. The correction asks a different question. The first version asked whether the number stands somewhere near the name. The new one asks whether any other reading is possible.
 
-The weak place is the next line. The program accepts a result that stands one line below the name, because some reports print it there. In a normal table the next line belongs to another test. A model that slips by one row is therefore believed. The remedy seems simple: use the next line only when the rest of the first line holds no result, or stop at a line that begins with the name of another test. This was found by the measurement and is not yet changed in the program. Until then a user must compare each value with the report.
+On the new reports this gave no wrong statement, and it costs about a third of the comparisons there. That share depends on the reports. A laboratory that always prints earlier results in a second column would get no comparisons at all. Reading the headings of columns could win some of them back, at the price of new ways to be wrong.
 
-One right statement in the row "Limits from memory" was an accident of the same family. The invented limit was equal to the printed result of that line, so the program found the number and accepted it as a limit.
+No wrong statement in these counts does not mean that none is possible. The new reports have only four layouts, and the mistakes are the ones that somebody thought of.
 
-The list of phrases took out no harmless sentence, but it missed 4 of 10 of each unwanted kind. It is a second line of defence behind the prompt and must not be relied on. It also knows English only, so it does nothing for the other six languages. Longer lists would help a little. Whether a separate model for this task would do better was not tried.
+The sentences tell the opposite story. Each longer list did well on the sentences it was made from and no better than before on new ones. What helped more was to turn the question around and ask what an explanation looks like. Even so, about one in four unwanted sentences got through, and these sentences were written to be difficult. For this reason the overview is no longer written by the model. The filter knows English only and does nothing for the other six languages.
 
 ## Limits
 
-- Three made-up reports with 24 results are a small sample. The counts show kinds of failure and are not rates for real use.
-- The mistakes were planted by a program. Real models may fail in other ways, for example by mixing two columns.
+- Seven made-up reports with 53 results are a small sample. The counts show kinds of failure and are not rates for real use.
+- The reports, the mistakes and the program come from the same project. Reports from real laboratories will bring layouts that were not thought of.
 - The local path has been tested only against a stand-in for the model service.
 - A unit that was copied wrongly is not noticed.
-- The meaning of a test is not checked against any medical source.
+- The meaning of a test is not checked against any medical source. A wrong explanation in the right form passes.
+- Unwanted sentences can still appear, most easily in findings and in languages other than English.
 - The word list on the page was not reviewed by a doctor.
 - Printed ranges differ between laboratories and may not fit every patient. A value within the range can still matter, and a value outside it can be harmless.
 
@@ -135,7 +149,7 @@ npm test
 node research/check.mjs
 ```
 
-The last command takes a few seconds. It writes `research/results.json`, with every count above and the names of the results and sentences that failed. The reports and sentences are in `research/reports.mjs`. A real evaluation would need reports that people agreed to share, a correct reading of each by two trained persons, and doctors who judge the explanations.
+The last command takes a few seconds. It writes `research/results.json`, with the counts of the corrected program and the names of the results and sentences that failed. The counts of the first version are in `research/results-before.json`, and the first runs of the sentences in `research/first-runs.json`. The material is in `research/reports.mjs`, `research/reports-new.mjs` and `research/sentences-new.mjs`. A real evaluation would need reports that people agreed to share, a correct reading of each by two trained persons, and doctors who judge the explanations.
 
 ## References
 

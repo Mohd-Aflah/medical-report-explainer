@@ -17,6 +17,7 @@ const $ = (id) => document.getElementById(id),
     low: 'Below the printed range',
     normal: 'Within the printed range',
     unknown: 'No range to compare with',
+    unsure: 'Not compared, because it is not certain which range belongs to this result',
   };
 /** The value on the printed range, or null when one side of the range is missing. */
 function bar(t) {
@@ -39,7 +40,10 @@ function test(t) {
   res.lang = 'en';
   const line = bar(t);
   if (line) res.append(line);
-  res.append(el('small', 'word', WORD[s]), el('small', '', `Printed range: ${rangeText(t)}`));
+  res.append(
+    el('small', 'word', WORD[t.unsure ? 'unsure' : s]),
+    el('small', '', t.unsure ? 'Look at the range on your report' : `Printed range: ${rangeText(t)}`),
+  );
   const a = el('a', '', 'Look it up on MedlinePlus');
   a.href =
     'https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=' +
@@ -60,10 +64,13 @@ export function show(r) {
   if (r.urgent) kids.push(el('p', 'urgent', r.urgent, ' Contact your doctor or clinic about this now.'));
   if (r.tests.length) {
     const n = r.tests.filter((t) => ['high', 'low'].includes(status(t))).length,
+      compared = r.tests.filter((t) => status(t) !== 'unknown').length,
       note = el(
         'p',
         '',
-        `${n} of ${r.tests.length} ${n === 1 ? 'is' : 'are'} outside the printed range. That can be harmless, and results inside it can still matter.`,
+        compared
+          ? `${compared} of ${r.tests.length} could be compared with a printed range. ${n} of these ${n === 1 ? 'is' : 'are'} outside it. That can be harmless, and results inside it can still matter.`
+          : 'No result could be compared with a printed range.',
       );
     note.dir = 'ltr';
     note.lang = 'en';
@@ -130,7 +137,12 @@ $('file').onchange = async (e) => {
     $('msg').textContent = [
       local ? `Read on this computer by ${ai.model}.` : 'Read by Claude.',
       'Check the values against your report. The explanation is written by AI and can be wrong.',
-      d.checked === false ? 'The program cannot compare a picture with the reply, so compare every value yourself.' : '',
+      d.checked === false
+        ? 'The program cannot compare a picture with the reply, so compare every value yourself.'
+        : '',
+      d.checked && d.not_compared
+        ? `Shown without high or low, because the place was not certain: ${d.not_compared}.`
+        : '',
       d.left_out ? `Left out because it was not found in the report as the model gave it: ${d.left_out}.` : '',
     ]
       .filter(Boolean)
@@ -239,7 +251,10 @@ $('ask').onchange = $('own').oninput = $('with-values').onchange = sheet;
 $('print').onclick = () => print();
 $('copy').onclick = async () => {
   const { questions, values } = chosen(),
-    text = [...questions.map((q, i) => `${i + 1}. ${q}`), ...(values.length ? ['', 'Values from my report', ...values] : [])].join('\n');
+    text = [
+      ...questions.map((q, i) => `${i + 1}. ${q}`),
+      ...(values.length ? ['', 'Values from my report', ...values] : []),
+    ].join('\n');
   try {
     await navigator.clipboard.writeText(text);
     $('copied').textContent = 'Copied';
@@ -256,7 +271,14 @@ function words() {
   $('words').replaceChildren(
     ...(found.length
       ? found.map(([w, m]) => el('div', '', el('dt', '', w), el('dd', '', m)))
-      : [el('div', '', el('dt', '', 'Nothing found'), el('dd', '', 'Try a shorter word, or ask your doctor or pharmacist.'))]),
+      : [
+          el(
+            'div',
+            '',
+            el('dt', '', 'Nothing found'),
+            el('dd', '', 'Try a shorter word, or ask your doctor or pharmacist.'),
+          ),
+        ]),
   );
 }
 $('find-word').oninput = words;

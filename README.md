@@ -63,7 +63,7 @@ The tests run the real server against stand-ins for Ollama and for the Claude AP
 
 ![Architecture of Medical Report Explainer](docs/architecture.svg)
 
-`public/range.js` compares a value with the range you type or the report prints. No AI is involved. When a report is read on your computer, the local model or Claude copies the values and ranges printed on the report and explains what each test measures. It is told never to supply a range of its own. The same comparison then runs on those values, so the AI does not decide what is high or low. A reply of the local model is also compared with the text of the report, and what is not printed there is left out.
+`public/range.js` compares a value with the range you type or the report prints. No AI is involved. When a report is read on your computer, the local model or Claude copies the values and ranges printed on the report and explains what each test measures. It is told never to supply a range of its own. The same comparison then runs on those values, so the AI does not decide what is high or low. A reply of the local model is also compared with the text of the report. What is not printed there is left out, and a result whose place is not certain is shown without high or low.
 
 ## Limits
 
@@ -72,8 +72,9 @@ The tests run the real server against stand-ins for Ollama and for the Claude AP
 - It has not been clinically evaluated
 - Small local models are weaker than Claude and make more mistakes. The free way was tested only against a stand-in for Ollama, not with a real model, and its quality has not been measured
 - A local model needs a few GB of memory and can take minutes for one answer
-- If the local model takes the result of the next line by mistake, the check does not always notice. In a test with made-up reports this gave 9 wrong statements in 24. Compare each value with your report
-- The local model reads photos too, but the program cannot compare a photo with the reply. Check every value yourself, and use a PDF with text when you have one
+- A result of the local model is called high, low or within the range only when the program is sure which number and range belong to the test. Reports with a column of earlier results, or with ranges for men and women, are therefore shown without a comparison
+- Sentences of the local model that judge, diagnose or advise a treatment are filtered in English only, and some get through. In the last test with new made-up sentences the filter removed 22 of 30
+- The local model reads photos too, but the program cannot compare a photo with the reply, so nothing in it is called high or low. Check every value yourself, and use a PDF with text when you have one
 - With Claude, the file is sent to Anthropic's API. With the local model it stays on your computer. The app itself stores nothing
 - The word list was written for this project and has not been reviewed by a doctor
 - The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account

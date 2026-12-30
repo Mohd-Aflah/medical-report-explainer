@@ -52,7 +52,7 @@
 
 <h2 id="how-it-works">How it works</h2>
 <p><span class="wide" style="display:block"><img src="../img/architecture.svg" alt="Architecture of Medical Report Explainer" loading="lazy"></span></p>
-<p><code>public/range.js</code> compares a value with the range you type or the report prints. No AI is involved. When a report is read on your computer, the local model or Claude copies the values and ranges printed on the report and explains what each test measures. It is told never to supply a range of its own. The same comparison then runs on those values, so the AI does not decide what is high or low. A reply of the local model is also compared with the text of the report, and what is not printed there is left out.</p>
+<p><code>public/range.js</code> compares a value with the range you type or the report prints. No AI is involved. When a report is read on your computer, the local model or Claude copies the values and ranges printed on the report and explains what each test measures. It is told never to supply a range of its own. The same comparison then runs on those values, so the AI does not decide what is high or low. A reply of the local model is also compared with the text of the report. What is not printed there is left out, and a result whose place is not certain is shown without high or low.</p>
 
 <p class="next"><span></span><a href="../run/">Next: Run it</a></p>
 </article>

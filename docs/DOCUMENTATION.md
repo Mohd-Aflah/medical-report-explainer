@@ -18,6 +18,7 @@
 | `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `standin/` | A stand-in for Ollama, used by the tests |
 | `test/` | Tests |
+| `src/place.js` | Finds the place of a test in the text of a report, and the range that belongs to it |
 | `research/` | Made-up reports with planted mistakes, to test the checks (`check.mjs`), and the results |
 
 ## Settings
@@ -59,17 +60,24 @@ These paths were tested only against `standin/ollama.js`, a small stand-in that 
 
 ## Checks on a local reply
 
-A small model makes more mistakes, so the program compares its reply with the text of the report:
+A small model makes more mistakes, so the program compares its reply with the text of the report. `src/place.js` finds the place of each test:
 
-- A test is left out when its name and result do not stand together in the report
-- A limit is dropped when it is not printed beside the test, or stands on the wrong side of a sign such as `<`. Without limits the page calls nothing high or low
-- The number that is compared comes from the printed result, not from a number the model may have changed
+- The result must be the first number after the name of the test. A later number, a limit or the result of another line is not accepted, and the test is left out
+- The line below counts only when the line with the name holds no number, the line below starts with the result, and no second number follows under it. Otherwise it could belong to another test
+- The range must stand on the same line as the result, or directly below it
+- A result is shown without high or low when more than one number or range could be meant: a column of earlier results, steps such as "deficient" and "enough", ranges for men and women, a name that is longer in the report, a comma that can be read in two ways, or a mark of the lab that says the opposite
+- The limits of the model must be the same as the printed ones. The number that is compared comes from the print
 - Findings and urgent notes are kept only when their words are in the report
-- Sentences that judge a result, name an illness for you or advise a treatment are taken out. This looks for English phrases, so it misses some, and it does not work in other languages
 
-The place looked at is the rest of the line and the next line, because some reports print a result below its name. A result that belongs to the next test can therefore pass.
+The text of the model is checked too, in English only:
 
-The page says how many things were left out. A photo has no text to compare with, so only the last rule and the rule about the printed result work there, and the page asks you to check every value.
+- The overview at the top is written by the program from the names of the tests
+- An explanation of a test must have the form of one, such as "is a protein" or "measures sugar". Sentences about "your" values, verdicts, guesses, names of illnesses and advice are taken out
+- Findings must explain wording, so there only illnesses, guesses and advice are taken out
+
+These rules miss some sentences and remove some harmless ones. In other languages they do nothing.
+
+The page says how many things were left out, and how many are shown without a comparison. A photo has no text to compare with, so its results are shown as the model read them and never called high or low.
 
 ## How a value is compared
 
@@ -79,6 +87,7 @@ The page says how many things were left out. A photo has no text to compare with
 | Only an upper limit | Within the range up to that limit, above it otherwise |
 | Only a lower limit | Within the range from that limit, below it otherwise |
 | No range, or the lower limit is above the upper one | No range to compare with |
+| It is not certain which range belongs to the value | Not compared |
 | The value is words, a ratio or has a sign such as `<` | No range to compare with |
 
 A value equal to a limit counts as within the range. The bar shows the printed range as a band, and the value as a dot.
