@@ -14,8 +14,8 @@
   ],
   "docs": [
     { "slug": "overview", "title": "Overview", "lead": "What it does, and who decides what is high or low.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
-    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "Server address"], ["docs/DOCUMENTATION.md", "Adding a language"]] },
-    { "slug": "safety", "title": "Safety choices", "lead": "What the program decides, and what the model is told not to do.", "parts": [["docs/DOCUMENTATION.md", "Safety choices"], ["docs/DOCUMENTATION.md", "How a value is compared"], ["docs/DOCUMENTATION.md", "What happens to a report"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "The local model"], ["docs/DOCUMENTATION.md", "Server address"], ["docs/DOCUMENTATION.md", "Adding a language"]] },
+    { "slug": "safety", "title": "Safety choices", "lead": "What the program decides, and what the model is told not to do.", "parts": [["docs/DOCUMENTATION.md", "Safety choices"], ["docs/DOCUMENTATION.md", "Checks on a local reply"], ["docs/DOCUMENTATION.md", "How a value is compared"], ["docs/DOCUMENTATION.md", "What happens to a report"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it cannot do, and the parts it is built on.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]

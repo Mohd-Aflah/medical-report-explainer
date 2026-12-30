@@ -34,19 +34,40 @@
 <article class="prose">
 <h1>Run it</h1>
 <p class="lead">Use the public page, or run it with AI on your computer.</p>
-<p>The <a href="https://reports.aflah.xyz/">public page</a> compares values, explains common words and prepares your visit. It cannot read a file.</p>
-<p>To have a report read by AI, run it on your computer. You need <a href="https://nodejs.org">Node.js 20 or newer</a> and access to the Claude API, which is paid.</p>
+<p>The <a href="https://reports.aflah.xyz/">public page</a> compares values, explains common words and prepares your visit. It cannot read a file. To have a report read by AI, run it on your computer.</p>
+<p>The free way reads the report with a language model on your own computer. It needs no account and no payment. Install <a href="https://nodejs.org">Node.js 20 or newer</a> and <a href="https://ollama.com">Ollama</a>, then:</p>
+<pre><code class="language-bash">ollama pull ministral-3:3b
+npm install
+npm start
+</code></pre>
+<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>. The page says which AI answers.</p>
+<p><a href="https://ollama.com/library/ministral-3:3b">Ministral 3 3B</a> is a 3.0 GB download under the Apache 2.0 licence and needs Ollama 0.13.1 or newer. It was chosen as small enough for a laptop with 8 GB of memory, but that has not been tried. Small models are weaker than Claude. How good this one is here has not been measured.</p>
+<p>Its makers list English, Arabic, French and Spanish among its languages, but not Hindi, Malayalam or Urdu. Expect poor text in those three, or choose another model with <code>LOCAL_MODEL</code>.</p>
+<h3 id="with-claude-which-is-paid">With Claude, which is paid</h3>
+<p>You need access to the Claude API.</p>
 <pre><code class="language-bash">npm install
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 npm start
 </code></pre>
-<p>Then open <a href="http://localhost:3000">http://localhost:3000</a>. Set <code>PORT</code> or <code>MODEL</code> to change the port or the model.</p>
+<p>Once a key or sign-in is found, Claude answers and your account is billed. Start the app with <code>AI=local</code> to keep to the free model.</p>
 
 <h2 id="settings">Settings</h2>
-<div class="scroll"><table><thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>ANTHROPIC_API_KEY</code></td><td>none</td><td>Your API key, not needed after <code>ant auth login</code></td></tr><tr><td><code>PORT</code></td><td><code>3000</code></td><td>Port for the local server</td></tr><tr><td><code>MODEL</code></td><td><code>claude-opus-5-6</code></td><td>Model to use</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>AI</code></td><td>none</td><td><code>local</code> or <code>claude</code>. Without it, the local model answers when Claude has no key or sign-in and Ollama is running</td></tr><tr><td><code>LOCAL_MODEL</code></td><td><code>ministral-3:3b</code></td><td>Local model to use, by its name in the <a href="https://ollama.com/library">Ollama library</a></td></tr><tr><td><code>LOCAL_CONTEXT</code></td><td><code>8192</code></td><td>How much text the local model can hold, in tokens (parts of words). More needs more memory</td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td>none</td><td>Your API key, not needed after <code>ant auth login</code></td></tr><tr><td><code>PORT</code></td><td><code>3000</code></td><td>Port for the local server</td></tr><tr><td><code>MODEL</code></td><td><code>claude-opus-5-6</code></td><td>Claude model to use</td></tr></tbody></table></div>
+<p>In Bash, write a setting before the command: <code>AI=local npm start</code>. In PowerShell, use <code>$env:AI = &#39;local&#39;; npm start</code>.</p>
+
+<h2 id="the-local-model">The local model</h2>
+<p><code>src/local.js</code> talks to <a href="https://docs.ollama.com/api">Ollama</a> at <code>http://127.0.0.1:11434</code>, on the same computer. The report is sent nowhere else. For a PDF, the browser fetches the program PDF.js from jsDelivr, takes the text out on your computer and gives the model that text.</p>
+<ul>
+<li>Ollama is given the form that the reply must have. The program checks each reply against that form again, asks once more when it does not fit, and then gives up with a message</li>
+<li>A reply that was cut off, or that stopped before its last line, is not shown as complete</li>
+<li>Text that is too long is refused, not shortened without a word. An older Ollama may not know this setting</li>
+<li>Models that run on Ollama&#39;s own servers are refused, because your text would leave the computer</li>
+<li>Stopping or closing the page ends the request to Ollama</li>
+</ul>
+<p>These paths were tested only against <code>standin/ollama.js</code>, a small stand-in that holds no model. The app has not yet been run with a real Ollama, and the quality of the replies has not been measured.</p>
 
 <h2 id="server-address">Server address</h2>
-<p><code>POST /api/explain?language=English</code> with the file as the body returns the explanation as JSON. Failures return <code>{ error }</code>.</p>
+<p><code>POST /api/explain?language=English</code> with the file as the body returns the explanation as JSON. Add <code>&amp;as=text</code> when the body is the text of a report, for the local model. <code>GET /api/ai</code> says who answers: <code>kind</code> (<code>local</code> or <code>claude</code>), <code>model</code>, and <code>problem</code> when something is missing. Failures return <code>{ error }</code>.</p>
 
 <h2 id="adding-a-language">Adding a language</h2>
 <p>Add it to <code>LANGUAGES</code> in <code>src/report.js</code>, the menu in <code>public/index.html</code> and <code>CODE</code> in <code>public/app.js</code>.</p>

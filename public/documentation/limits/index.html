@@ -38,10 +38,13 @@
 <li>Not a medical device and not medical advice. Always go through results with a doctor</li>
 <li>The AI can misread or misexplain a report. Check values against the original</li>
 <li>It has not been clinically evaluated</li>
-<li>When AI reads a report, the file is sent to Anthropic&#39;s API. The app itself stores nothing</li>
+<li>Small local models are weaker than Claude and make more mistakes. The free way was tested only against a stand-in for Ollama, not with a real model, and its quality has not been measured</li>
+<li>A local model needs a few GB of memory and can take minutes for one answer</li>
+<li>The local model reads photos too, but the program cannot compare a photo with the reply. Check every value yourself, and use a PDF with text when you have one</li>
+<li>With Claude, the file is sent to Anthropic&#39;s API. With the local model it stays on your computer. The app itself stores nothing</li>
 <li>The word list was written for this project and has not been reviewed by a doctor</li>
-<li>The default model, Claude Opus 5.6, needs 30-day data retention on the API account</li>
-<li>PDFs up to 20 MB, pictures up to 7 MB</li>
+<li>The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account</li>
+<li>PDFs up to 20 MB, pictures up to 7 MB. The local model reads no WebP pictures, and scanned PDFs only as a picture of each page</li>
 <li>Buttons and labels are in English whatever language you choose</li>
 <li>Made for one person on one computer. It has no login, so do not put it on a public server</li>
 <li>The example report and its values are made up</li>
@@ -50,7 +53,9 @@
 <h2 id="credits">Credits</h2>
 <ul>
 <li>Typeface <a href="https://github.com/uswds/public-sans">Public Sans</a>, SIL Open Font Licence, and icons from <a href="https://phosphoricons.com">Phosphor</a>, MIT</li>
-<li>Language model: <a href="https://platform.claude.com/docs">Claude API</a></li>
+<li>Free local model: <a href="https://github.com/ollama/ollama">Ollama</a>, MIT Licence, with <a href="https://ollama.com/library/ministral-3:3b">Ministral 3 3B</a> by Mistral AI, Apache 2.0. Neither is included here</li>
+<li><a href="https://github.com/mozilla/pdf.js">PDF.js</a>, Apache 2.0, takes the text out of a PDF for the local model</li>
+<li>Paid language model: <a href="https://platform.claude.com/docs">Claude API</a></li>
 <li><a href="https://github.com/anthropics/anthropic-sdk-typescript">Anthropic TypeScript SDK</a>, MIT Licence</li>
 <li>Test look-ups: <a href="https://medlineplus.gov">MedlinePlus</a>, US National Library of Medicine. This project is not affiliated with it</li>
 </ul>

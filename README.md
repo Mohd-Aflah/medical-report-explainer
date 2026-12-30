@@ -16,15 +16,32 @@ Understand a lab or scan report: each result in plain words, beside the range pr
 - Compare your own values by typing them in, without AI
 - A list of questions for your visit, to print or copy
 - 22 common words on reports, explained
+- AI from a free model on your own computer, or from Claude, which is paid
 - With AI: plain explanations of the tests and wording on your report, from a PDF or photo
 - With AI: English, Arabic, Hindi, Malayalam, Urdu, French and Spanish
 - Links to look tests up on MedlinePlus
 
 ## Run it
 
-The [public page](https://reports.aflah.xyz/) compares values, explains common words and prepares your visit. It cannot read a file.
+The [public page](https://reports.aflah.xyz/) compares values, explains common words and prepares your visit. It cannot read a file. To have a report read by AI, run it on your computer.
 
-To have a report read by AI, run it on your computer. You need [Node.js 20 or newer](https://nodejs.org) and access to the Claude API, which is paid.
+The free way reads the report with a language model on your own computer. It needs no account and no payment. Install [Node.js 20 or newer](https://nodejs.org) and [Ollama](https://ollama.com), then:
+
+```bash
+ollama pull ministral-3:3b
+npm install
+npm start
+```
+
+Then open http://localhost:3000. The page says which AI answers.
+
+[Ministral 3 3B](https://ollama.com/library/ministral-3:3b) is a 3.0 GB download under the Apache 2.0 licence and needs Ollama 0.13.1 or newer. It was chosen as small enough for a laptop with 8 GB of memory, but that has not been tried. Small models are weaker than Claude. How good this one is here has not been measured.
+
+Its makers list English, Arabic, French and Spanish among its languages, but not Hindi, Malayalam or Urdu. Expect poor text in those three, or choose another model with `LOCAL_MODEL`.
+
+### With Claude, which is paid
+
+You need access to the Claude API.
 
 ```bash
 npm install
@@ -32,7 +49,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 npm start
 ```
 
-Then open http://localhost:3000. Set `PORT` or `MODEL` to change the port or the model.
+Once a key or sign-in is found, Claude answers and your account is billed. Start the app with `AI=local` to keep to the free model.
 
 ## Test it
 
@@ -40,23 +57,26 @@ Then open http://localhost:3000. Set `PORT` or `MODEL` to change the port or the
 npm test
 ```
 
-The tests run the real server and SDK against a stand-in for the model service, so they need no key and cost nothing. They do not measure how accurate the explanations are.
+The tests run the real server against stand-ins for Ollama and for the Claude API, so they need no model and no key, and cost nothing. They do not measure how accurate the explanations are.
 
 ## How it works
 
 ![Architecture of Medical Report Explainer](docs/architecture.svg)
 
-`public/range.js` compares a value with the range you type or the report prints. No AI is involved. When a report is read on your computer, the Claude API copies the values and ranges printed on the report and explains what each test measures. It is told never to supply a range of its own. The same comparison then runs on those values, so the AI does not decide what is high or low.
+`public/range.js` compares a value with the range you type or the report prints. No AI is involved. When a report is read on your computer, the local model or Claude copies the values and ranges printed on the report and explains what each test measures. It is told never to supply a range of its own. The same comparison then runs on those values, so the AI does not decide what is high or low. A reply of the local model is also compared with the text of the report, and what is not printed there is left out.
 
 ## Limits
 
 - Not a medical device and not medical advice. Always go through results with a doctor
 - The AI can misread or misexplain a report. Check values against the original
 - It has not been clinically evaluated
-- When AI reads a report, the file is sent to Anthropic's API. The app itself stores nothing
+- Small local models are weaker than Claude and make more mistakes. The free way was tested only against a stand-in for Ollama, not with a real model, and its quality has not been measured
+- A local model needs a few GB of memory and can take minutes for one answer
+- The local model reads photos too, but the program cannot compare a photo with the reply. Check every value yourself, and use a PDF with text when you have one
+- With Claude, the file is sent to Anthropic's API. With the local model it stays on your computer. The app itself stores nothing
 - The word list was written for this project and has not been reviewed by a doctor
-- The default model, Claude Opus 5.6, needs 30-day data retention on the API account
-- PDFs up to 20 MB, pictures up to 7 MB
+- The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
+- PDFs up to 20 MB, pictures up to 7 MB. The local model reads no WebP pictures, and scanned PDFs only as a picture of each page
 - Buttons and labels are in English whatever language you choose
 - Made for one person on one computer. It has no login, so do not put it on a public server
 - The example report and its values are made up
@@ -76,7 +96,9 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 ## Credits
 
 - Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
-- Language model: [Claude API](https://platform.claude.com/docs)
+- Free local model: [Ollama](https://github.com/ollama/ollama), MIT Licence, with [Ministral 3 3B](https://ollama.com/library/ministral-3:3b) by Mistral AI, Apache 2.0. Neither is included here
+- [PDF.js](https://github.com/mozilla/pdf.js), Apache 2.0, takes the text out of a PDF for the local model
+- Paid language model: [Claude API](https://platform.claude.com/docs)
 - [Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript), MIT Licence
 - Test look-ups: [MedlinePlus](https://medlineplus.gov), US National Library of Medicine. This project is not affiliated with it
 

@@ -42,12 +42,23 @@
 <li>The server listens only on your own computer and refuses requests from other websites</li>
 </ul>
 
+<h2 id="checks-on-a-local-reply">Checks on a local reply</h2>
+<p>A small model makes more mistakes, so the program compares its reply with the text of the report:</p>
+<ul>
+<li>A test is left out when its name and result do not stand together in the report</li>
+<li>A limit is dropped when it is not printed beside the test, or stands on the wrong side of a sign such as <code>&lt;</code>. Without limits the page calls nothing high or low</li>
+<li>The number that is compared comes from the printed result, not from a number the model may have changed</li>
+<li>Findings and urgent notes are kept only when their words are in the report</li>
+<li>Sentences that judge a result, name an illness for you or advise a treatment are taken out. This looks for English phrases, so it misses some, and it does not work in other languages</li>
+</ul>
+<p>The page says how many things were left out. A photo has no text to compare with, so only the last rule and the rule about the printed result work there, and the page asks you to check every value.</p>
+
 <h2 id="how-a-value-is-compared">How a value is compared</h2>
 <div class="scroll"><table><thead><tr><th>Printed on the report</th><th>Result</th></tr></thead><tbody><tr><td>Lower and upper limit</td><td>Below, within or above the range, with a bar</td></tr><tr><td>Only an upper limit</td><td>Within the range up to that limit, above it otherwise</td></tr><tr><td>Only a lower limit</td><td>Within the range from that limit, below it otherwise</td></tr><tr><td>No range, or the lower limit is above the upper one</td><td>No range to compare with</td></tr><tr><td>The value is words, a ratio or has a sign such as <code>&lt;</code></td><td>No range to compare with</td></tr></tbody></table></div>
 <p>A value equal to a limit counts as within the range. The bar shows the printed range as a band, and the value as a dot.</p>
 
 <h2 id="what-happens-to-a-report">What happens to a report</h2>
-<p>On the public page nothing is sent: the values you type stay in the page and are gone when you close it. On your own computer the file goes from the browser to the local server, which sends it to Anthropic&#39;s API and passes the answer back. The app writes neither the file nor the answer to disk. Anthropic keeps data as described in its own terms.</p>
+<p>On the public page nothing is sent: the values you type stay in the page and are gone when you close it. On your own computer the file goes from the browser to the local server. With the local model it goes on to Ollama on the same computer and no further. With Claude, the server sends it to Anthropic&#39;s API and passes the answer back. The app writes neither the file nor the answer to disk. Anthropic keeps data as described in its own terms. Ollama&#39;s own <a href="https://docs.ollama.com/faq">answers about privacy</a> say that it does not see what you ask a local model.</p>
 
 <p class="next"><a href="../run/">Back: Run it</a><a href="../code/">Next: Code and tests</a></p>
 </article>

@@ -1,6 +1,7 @@
 // Browser side. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import { status, track, rangeText } from './range.js';
 import { ASK, EXAMPLE, WORDS } from './content.js';
+import { pdfText } from './pdf.js';
 const $ = (id) => document.getElementById(id),
   el = (t, c, ...k) => {
     const e = document.createElement(t);
@@ -86,8 +87,24 @@ export function show(r) {
   out.replaceChildren(...kids);
 }
 show(EXAMPLE);
+/** Who answers on this computer: a free local model or Claude. */
+let ai = { kind: 'none' };
+async function meet() {
+  try {
+    ai = await (await fetch('api/ai')).json();
+  } catch {
+    ai = { kind: 'none', problem: 'The app is not responding. Check that it is still running.' };
+  }
+  $('file').accept = `application/pdf,image/jpeg,image/png,${ai.kind === 'local' ? 'text/plain' : 'image/webp'}`;
+}
+const about = () =>
+  ai.problem ??
+  (ai.kind === 'local'
+    ? `A free model on this computer (${ai.model}) reads your report. The report does not leave this computer. Small models make more mistakes.`
+    : "Claude reads your report, which is sent to Anthropic's API. That is paid. This app keeps no copy.");
+if (LOCAL) await meet();
 $('msg').textContent = LOCAL
-  ? "Your report is sent to Anthropic's API, which is paid, to be read. This app keeps no copy. Below is a made-up example."
+  ? `${about()} Below is a made-up example.`
   : 'This public page has no AI account behind it, so it cannot read a file. Run the app on your computer for that. Below is a made-up example of what you get.';
 $('file').disabled = $('lang').disabled = !LOCAL;
 $('file').onchange = async (e) => {
@@ -97,11 +114,27 @@ $('file').onchange = async (e) => {
   $('file').disabled = true;
   $('msg').textContent = `Reading ${f.name}. This can take a minute.`;
   try {
-    const r = await fetch('/api/explain?language=' + $('lang').value, { method: 'POST', body: f }),
+    await meet();
+    if (ai.problem) throw new Error(ai.problem);
+    const local = ai.kind === 'local',
+      pdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf',
+      text = local && (pdf || f.type === 'text/plain') ? await (pdf ? pdfText(f) : f.text()) : null;
+    if (local) $('msg').textContent = `Reading ${f.name} on this computer. This can take many minutes.`;
+    const r = await fetch(`/api/explain?language=${$('lang').value}${text === null ? '' : '&as=text'}`, {
+        method: 'POST',
+        body: text ?? f,
+      }),
       d = await r.json();
     if (!r.ok) throw new Error(d.error);
     show(d);
-    $('msg').textContent = 'Check the values against your report. The explanation is written by AI and can be wrong.';
+    $('msg').textContent = [
+      local ? `Read on this computer by ${ai.model}.` : 'Read by Claude.',
+      'Check the values against your report. The explanation is written by AI and can be wrong.',
+      d.checked === false ? 'The program cannot compare a picture with the reply, so compare every value yourself.' : '',
+      d.left_out ? `Left out because it was not found in the report as the model gave it: ${d.left_out}.` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   } catch (err) {
     $('msg').textContent =
       err instanceof TypeError ? 'The app is not responding. Check that it is still running.' : err.message;
