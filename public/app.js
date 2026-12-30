@@ -1,5 +1,6 @@
 // Browser side. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import { status, track, rangeText } from './range.js';
+import { ASK, EXAMPLE, WORDS } from './content.js';
 const $ = (id) => document.getElementById(id),
   el = (t, c, ...k) => {
     const e = document.createElement(t);
@@ -7,6 +8,8 @@ const $ = (id) => document.getElementById(id),
     e.append(...k);
     return e;
   },
+  /** The model is asked by the local server, so the public page has none. */
+  LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname),
   CODE = { English: 'en', Arabic: 'ar', Hindi: 'hi', Malayalam: 'ml', Urdu: 'ur', French: 'fr', Spanish: 'es' },
   WORD = {
     high: 'Above the printed range',
@@ -14,23 +17,27 @@ const $ = (id) => document.getElementById(id),
     normal: 'Within the printed range',
     unknown: 'No range to compare with',
   };
+/** The value on the printed range, or null when one side of the range is missing. */
+function bar(t) {
+  const pos = track(t);
+  if (!pos) return null;
+  const line = el('div', 'track'),
+    band = el('i'),
+    dot = el('u');
+  band.style.left = pos.from + '%';
+  band.style.width = pos.to - pos.from + '%';
+  dot.style.left = pos.dot + '%';
+  line.append(band, dot);
+  line.setAttribute('aria-hidden', 'true');
+  return line;
+}
 function test(t) {
   const s = status(t),
-    pos = track(t),
     res = el('div', 'res', el('b', '', [t.printed, t.unit].filter(Boolean).join(' ')));
   res.dir = 'ltr';
   res.lang = 'en';
-  if (pos) {
-    const bar = el('div', 'track'),
-      band = el('i'),
-      dot = el('u');
-    band.style.left = pos.from + '%';
-    band.style.width = pos.to - pos.from + '%';
-    dot.style.left = pos.dot + '%';
-    bar.append(band, dot);
-    bar.setAttribute('aria-hidden', 'true');
-    res.append(bar);
-  }
+  const line = bar(t);
+  if (line) res.append(line);
   res.append(el('small', 'word', WORD[s]), el('small', '', `Printed range: ${rangeText(t)}`));
   const a = el('a', '', 'Look it up on MedlinePlus');
   a.href =
@@ -77,8 +84,12 @@ export function show(r) {
   if (r.questions.length)
     kids.push(el('h3', '', 'Questions for your doctor'), el('ul', '', ...r.questions.map((q) => el('li', '', q))));
   out.replaceChildren(...kids);
-  out.hidden = false;
 }
+show(EXAMPLE);
+$('msg').textContent = LOCAL
+  ? "Your report is sent to Anthropic's API, which is paid, to be read. This app keeps no copy. Below is a made-up example."
+  : 'This public page has no AI account behind it, so it cannot read a file. Run the app on your computer for that. Below is a made-up example of what you get.';
+$('file').disabled = $('lang').disabled = !LOCAL;
 $('file').onchange = async (e) => {
   const f = e.target.files[0];
   e.target.value = '';
@@ -97,3 +108,123 @@ $('file').onchange = async (e) => {
   }
   $('file').disabled = false;
 };
+
+// Compare values
+const number = (text) => (/^\s*-?\d+([.,]\d+)?\s*$/.test(text) ? Number(text.trim().replace(',', '.')) : null),
+  FIELDS = [
+    ['name', 'Test'],
+    ['value', 'Value'],
+    ['low', 'Range from'],
+    ['high', 'Range to'],
+    ['unit', 'Unit'],
+  ];
+let rows = [];
+function row(given = {}) {
+  const boxes = Object.fromEntries(
+      FIELDS.map(([key, label]) => {
+        const box = el('input');
+        box.value = given[key] ?? '';
+        box.setAttribute('aria-label', label);
+        if (!['name', 'unit'].includes(key)) box.inputMode = 'decimal';
+        return [key, box];
+      }),
+    ),
+    says = el('td'),
+    read = () => ({
+      name: boxes.name.value.trim(),
+      unit: boxes.unit.value.trim(),
+      value: number(boxes.value.value),
+      low: number(boxes.low.value),
+      high: number(boxes.high.value),
+    }),
+    tell = () => {
+      const t = read(),
+        line = bar(t),
+        s = status(t);
+      says.className = s;
+      says.replaceChildren(...(line ? [line] : []), el('span', 'word', t.value === null ? 'Type a number' : WORD[s]));
+      count();
+    };
+  for (const box of Object.values(boxes)) box.oninput = tell;
+  const node = el('tr', '', ...Object.values(boxes).map((b) => el('td', '', b)), says);
+  return { node, read, tell };
+}
+function count() {
+  const all = rows.map((r) => r.read()).filter((t) => status(t) !== 'unknown'),
+    out = all.filter((t) => status(t) !== 'normal').length;
+  $('count').textContent = all.length ? `${out} of ${all.length} outside the printed range` : 'No value to compare yet';
+  sheet();
+}
+function add(given) {
+  const r = row(given);
+  rows.push(r);
+  $('rows').append(r.node);
+  r.tell();
+}
+$('add').onclick = () => {
+  add();
+  $('rows').lastChild.querySelector('input').focus();
+};
+$('empty').onclick = () => {
+  rows = [];
+  $('rows').replaceChildren();
+  add();
+};
+
+// Prepare your visit
+function chosen() {
+  const own = $('own')
+      .value.split('\n')
+      .map((q) => q.trim())
+      .filter(Boolean),
+    values = $('with-values').checked
+      ? rows
+          .map((r) => r.read())
+          .filter((t) => t.name && t.value !== null)
+          .map((t) => `${t.name}: ${t.value}${t.unit ? ' ' + t.unit : ''} (range ${rangeText(t)}). ${WORD[status(t)]}.`)
+      : [];
+  return { questions: [...[...$('ask').querySelectorAll('input:checked')].map((b) => b.value), ...own], values };
+}
+function sheet() {
+  const { questions, values } = chosen(),
+    items = (tag, a) => el(tag, '', ...a.map((x) => el('li', '', x)));
+  $('list').replaceChildren(
+    ...(questions.length ? [items('ol', questions)] : [el('p', 'quiet', 'Choose a question to begin.')]),
+    ...(values.length ? [el('h3', '', 'Values from my report'), items('ul', values)] : []),
+  );
+}
+$('ask').append(
+  ...ASK.map((q, i) => {
+    const box = el('input');
+    box.type = 'checkbox';
+    box.value = q;
+    box.checked = i < 4;
+    return el('label', '', box, q);
+  }),
+);
+$('ask').onchange = $('own').oninput = $('with-values').onchange = sheet;
+$('print').onclick = () => print();
+$('copy').onclick = async () => {
+  const { questions, values } = chosen(),
+    text = [...questions.map((q, i) => `${i + 1}. ${q}`), ...(values.length ? ['', 'Values from my report', ...values] : [])].join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copied').textContent = 'Copied';
+  } catch {
+    $('copied').textContent = 'The browser did not allow copying. Select the list and copy it.';
+  }
+};
+EXAMPLE.tests.slice(0, 4).forEach(add);
+
+// Words
+function words() {
+  const wanted = $('find-word').value.trim().toLowerCase(),
+    found = WORDS.filter(([w, m]) => `${w} ${m}`.toLowerCase().includes(wanted));
+  $('words').replaceChildren(
+    ...(found.length
+      ? found.map(([w, m]) => el('div', '', el('dt', '', w), el('dd', '', m)))
+      : [el('div', '', el('dt', '', 'Nothing found'), el('dd', '', 'Try a shorter word, or ask your doctor or pharmacist.'))]),
+  );
+}
+$('find-word').oninput = words;
+words();

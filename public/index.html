@@ -2,43 +2,98 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Medical report explainer by Mohammed Aflah</title>
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%237a3b52'/><path d='M8 12h16M8 20h9' stroke='%23fff' stroke-width='3' stroke-linecap='round'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>Medical Report Explainer</title>
+<meta name="description" content="Get a lab or scan report in plain words, compare each value with the range printed on it, and prepare questions for your doctor. It explains, it does not diagnose.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://reports.aflah.xyz/">
+<meta property="og:title" content="Medical Report Explainer"><meta property="og:description" content="Get a lab or scan report in plain words, compare each value with the range printed on it, and prepare questions for your doctor. It explains, it does not diagnose."><meta property="og:image" content="https://reports.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:340}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="explain compare visit glossary"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <h1>Understand your medical report</h1>
-      <p>
-        Get each result in plain words, and questions to take to your doctor. This explains a report. It does not
-        diagnose or replace medical advice.
-      </p>
-      <div class="bar">
-        <label class="open"
-          ><input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" /><span
-            >Open a report</span
-          ></label
-        ><label
-          >Explain in<select id="lang">
-            <option>English</option>
-            <option>Arabic</option>
-            <option>Hindi</option>
-            <option>Malayalam</option>
-            <option>Urdu</option>
-            <option>French</option>
-            <option>Spanish</option>
-          </select></label
-        >
-      </div>
-      <p id="msg" role="status">Your report is sent to Anthropic's API to be read. This app keeps no copy.</p>
-    </header>
-    <main id="out" hidden></main>
-    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Medical Report Explainer</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Medical Report Explainer</a>
+  <nav aria-label="Main">
+    <div><p>Your report</p><a href="./#explain" data-for="explain"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg> Explain a report</a><a href="./#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg> Compare values</a><a href="./#visit" data-for="visit"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Prepare your visit</a></div>
+    <div><p>Look up</p><a href="./#glossary" data-for="glossary"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Words on reports</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/medical-report-explainer"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Not medical advice and not a medical device. Go through results with a doctor.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="explain" class="stack">
+        <header class="head">
+          <h1>Explain a report</h1>
+          <p>Each result in plain words, beside the range printed on the report. This does not diagnose.</p>
+        </header>
+        <section class="panel stack" id="open">
+          <div class="row">
+            <div class="field"><label for="lang">Explain in</label><select id="lang"><option>English</option><option>Arabic</option><option>Hindi</option><option>Malayalam</option><option>Urdu</option><option>French</option><option>Spanish</option></select></div>
+            <div class="field"><label for="file">Report, as PDF or picture</label><input id="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" /></div>
+          </div>
+          <p id="msg" role="status" class="quiet"></p>
+        </section>
+        <article id="out" class="panel"></article>
+      </section>
+      <section data-view="compare" class="stack">
+        <header class="head">
+          <h1>Compare values</h1>
+          <p>Copy values and ranges from your report. They stay in this browser and are not saved.</p>
+        </header>
+        <section class="panel stack">
+          <div class="scroll">
+            <table id="values">
+              <thead>
+                <tr><th scope="col">Test</th><th scope="col">Value</th><th scope="col">Range from</th><th scope="col">to</th><th scope="col">Unit</th><th scope="col">Compared with the range</th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="row"><button type="button" id="add">Add a value</button><button type="button" id="empty">Clear all</button><span id="count" class="quiet" role="status"></span></div>
+          <p class="note">A value outside the range can be harmless, and one inside it can still matter. The comparison does not know your age, medicines or health.</p>
+        </section>
+      </section>
+      <section data-view="visit" class="stack">
+        <header class="head">
+          <h1>Prepare your visit</h1>
+          <p>Choose questions, add your own, and print the list or copy it.</p>
+        </header>
+        <div class="cols">
+          <section class="panel stack">
+            <fieldset id="ask"><legend>Questions</legend></fieldset>
+            <div class="field"><label for="own">Your own questions, one on each line</label><textarea id="own" rows="4" maxlength="2000"></textarea></div>
+            <label class="tick"><input type="checkbox" id="with-values" checked />Add the values I compared</label>
+          </section>
+          <section class="panel stack" id="sheet">
+            <h2>For my doctor</h2>
+            <div id="list"></div>
+            <div class="row"><button type="button" id="print" class="main">Print</button><button type="button" id="copy">Copy as text</button><span id="copied" role="status" class="quiet"></span></div>
+          </section>
+        </div>
+      </section>
+      <section data-view="glossary" class="stack">
+        <header class="head">
+          <h1>Words on reports</h1>
+          <p>What common words mean in general. They say nothing about your own result.</p>
+        </header>
+        <div class="field find"><label for="find-word">Find a word</label><input id="find-word" type="search" autocomplete="off" /></div>
+        <section class="panel"><dl id="words"></dl></section>
+      </section>
+    </main>
     <script type="module" src="app.js"></script>
   </body>
 </html>
