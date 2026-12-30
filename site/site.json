@@ -4,6 +4,7 @@
   "url": "https://reports.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/medical-report-explainer",
   "hue": 340,
+  "theme": "light",
   "note": "Not medical advice and not a medical device. Go through results with a doctor.",
   "packages": ".",
   "out": "public",
