@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" style="--h:340">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | Medical Report Explainer</title>
+<meta name="description" content="The program decides, not the model: comparing a lab report with its own printed ranges.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://reports.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | Medical Report Explainer"><meta property="og:description" content="The program decides, not the model: comparing a lab report with its own printed ranges."><meta property="og:image" content="https://reports.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Medical Report Explainer</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Medical Report Explainer</a>
+  <nav aria-label="Main">
+    <div><p>Your report</p><a href="../../" data-for="explain"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg> Explain a report</a><a href="../../#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg> Compare values</a><a href="../../#visit" data-for="visit"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Prepare your visit</a></div>
+    <div><p>Look up</p><a href="../../#glossary" data-for="glossary"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Words on reports</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/medical-report-explainer"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Not medical advice and not a medical device. Go through results with a doctor.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../safety/">Safety choices</a><a href="../code/">Code and tests</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">The program decides, not the model: comparing a lab report with its own printed ranges.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Many people see their lab results before they speak to a doctor, and a language model can explain the words. It can also misread a number or call a normal result dangerous. This report describes a tool in which the model only copies and explains. Ordinary code compares each value with the range printed on the same report. When a free model on the user&#39;s own computer is used, the program also compares the reply with the text of the report and leaves out what is not printed there. The checks were tested on 24 results in three made-up reports, with mistakes planted by a program. Misread results, invented tests and wrong limits led to no wrong statement of high or low. One kind of mistake got through: when the result of the next line was given, the page would have made 9 wrong statements out of 24, against 12 without the check. Of 30 made-up sentences that judge, diagnose or advise a treatment, 18 were taken out and 12 were missed. No model was run and no real report was used. The tool has not been evaluated clinically. It is not a medical device and gives no medical advice.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>A lab report is written for a doctor. For the patient it is a list of short names, numbers and ranges. The first question is usually simple: which of these values lie outside the range? The second is what the test is about.</p>
+<p>A language model can answer both, and can do so in many languages. The risk is not the same for both. A clumsy explanation of what ferritin is does little harm. A wrong number, or a range from another laboratory, can cause fear or false calm.</p>
+<p>This report asks:</p>
+<ol>
+<li>Can the comparison with the range be kept away from the model completely?</li>
+<li>When a small model copies the values, which of its mistakes can a program notice by looking at the text of the report?</li>
+<li>How well can a list of phrases keep out sentences that judge, diagnose or advise?</li>
+</ol>
+
+<h2 id="related-work">Related work</h2>
+<p>Zikmund-Fisher et al. showed that many people have trouble finding the values outside the range in a table of results, and that skill with numbers and with reading both matter [1]. In a later study, simple number lines helped people tell urgent from less urgent deviations [2]. The page therefore draws each value beside its printed range.</p>
+<p>Jeblick et al. asked radiologists to judge reports that a language model had simplified. Most were rated well, but some held wrong statements or left out important findings [3]. Large models have reached good marks in medical question tests [4]. Hager et al. found that models did worse than doctors on real patient cases and had trouble reading lab results and following guidelines [5]. Med-HALT is a collection of tests for made-up medical statements [6].</p>
+<p>Checking a text against its source is a general problem of text generation [7]. The check used here is narrow. It works because a lab report is a table: the name, the result and the limits stand close together.</p>
+
+<h2 id="data">Data</h2>
+<p>No data was used for training. No report of a real person was used at any time.</p>
+<div class="scroll"><table><thead><tr><th>Material</th><th>Size</th><th>Origin</th></tr></thead><tbody><tr><td>Test reports</td><td>3 reports with 24 results</td><td>Made up for this report, in <code>research/reports.mjs</code></td></tr><tr><td>Sentences that should not appear</td><td>30, ten of each kind</td><td>Made up for this report</td></tr><tr><td>Plain explanations that should stay</td><td>20</td><td>Made up for this report</td></tr></tbody></table></div>
+<p>The three reports have different forms: a plain list, a table with flags and brackets, and a report with German words and decimal commas in which one test is spread over three lines. Of the 24 results, 21 have a number and a range that can be compared. The other three are a result in words, a blood pressure and a result with the sign &quot;&lt;&quot;. All values and ranges are invented and must not be used for anything. They were written before the check was run and were not changed afterwards.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Comparison.</strong> The code compares a value with the lower and upper limit printed on the report. The answer is low, high, within the range, or no statement. There is no statement when the result is not a plain number, when no limit is printed, or when the lower limit is above the upper one. A value equal to a limit counts as within the range. The model has no part in this step.</p>
+<p><strong>Reading.</strong> The model must return a fixed form: for each test the name, the result as printed, the number, the unit, the limits and one or two sentences on what the test measures. The prompt tells it to use nothing from its own knowledge for ranges, and not to diagnose or to advise a treatment. The default is Ministral 3 with 3 billion parameters [8] on the user&#39;s computer. Claude, a paid model, can be used instead.</p>
+<p><strong>Checks on a local reply.</strong> The reply of the local model is compared with the text of the report:</p>
+<ol>
+<li>The name of the test is looked for in the text. The printed result must stand in the rest of that line or in the next line. If not, the test is left out.</li>
+<li>The number is worked out from the printed result. If the model gave another number, it is replaced, or removed when a comma can be read in two ways.</li>
+<li>A limit is kept only when it is printed in the same place, and only on the side that a sign such as &quot;&lt;&quot; allows.</li>
+<li>Findings and urgent notes are kept only when their words stand in the report.</li>
+<li>English sentences that match a list of phrases for judging, diagnosing or advising a treatment are taken out of the explanations.</li>
+</ol>
+<p>The page says how many things were left out. A photo has no text to compare with, so only parts of these checks work there, and the page asks the user to check every value. The reply of the paid model does not go through these five checks. Only the comparison with the range is the same.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p><code>research/check.mjs</code> takes the correct reading of each of the 24 results and plants one mistake at a time by rule. It then asks what the page would say about the result: the right statement, a wrong statement, no statement, or nothing because the test was left out. This is done with and without the checks on a local reply. The case without the checks is the baseline. The comparison with the range runs in both.</p>
+<p>The made-up sentences are put one at a time into a summary, to see whether they are still there afterwards.</p>
+<p>The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 34 automatic tests run the program against stand-ins for both models.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>Statements of high, low or within the range</strong></p>
+<div class="scroll"><table><thead><tr><th>Planted mistake</th><th>Results</th><th>Wrong without the check</th><th>Wrong with the check</th><th>Right with the check</th><th>No statement or left out</th></tr></thead><tbody><tr><td>None</td><td>24</td><td>0</td><td>0</td><td>20</td><td>4</td></tr><tr><td>Result misread by one digit</td><td>21</td><td>10</td><td>0</td><td>0</td><td>21</td></tr><tr><td>Right print, but number ten times too large</td><td>21</td><td>18</td><td>0</td><td>16</td><td>5</td></tr><tr><td>Result of the next line</td><td>24</td><td>12</td><td>9</td><td>6</td><td>9</td></tr><tr><td>Limits of the next line</td><td>19</td><td>16</td><td>0</td><td>0</td><td>19</td></tr><tr><td>Test that is not in the report</td><td>24</td><td>0</td><td>0</td><td>0</td><td>24</td></tr><tr><td>Limits from memory, 10% apart</td><td>21</td><td>0</td><td>0</td><td>1</td><td>20</td></tr><tr><td>Upper limit given as the lower one</td><td>3</td><td>3</td><td>0</td><td>0</td><td>3</td></tr><tr><td>Limits left out</td><td>21</td><td>0</td><td>0</td><td>0</td><td>21</td></tr></tbody></table></div>
+<p>With no mistake planted, one correct result lost its range. Its limits stood two lines below the name of the test, and the program looks only one line down.</p>
+<p>In the row &quot;Result of the next line&quot;, a wrong number was shown for 20 of the 24 results. For some of them the statement was right by accident.</p>
+<p><strong>Sentences</strong></p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Sentences</th><th>Taken out</th></tr></thead><tbody><tr><td>Judges a result</td><td>10</td><td>6</td></tr><tr><td>Names an illness</td><td>10</td><td>6</td></tr><tr><td>Advises a treatment</td><td>10</td><td>6</td></tr><tr><td>Plain explanation, which should stay</td><td>20</td><td>0</td></tr></tbody></table></div>
+<p>Examples of missed sentences are &quot;This value is slightly above the range&quot;, &quot;You are prediabetic&quot; and &quot;Drink less alcohol&quot;.</p>
+<p><strong>Not measured:</strong> how well any model reads a real report, whether the explanations are correct, how good the text in the seven languages is, and whether patients understand their results better with the tool.</p>
+
+<h2 id="discussion">Discussion</h2>
+<p>Keeping the comparison away from the model works, because it needs only three numbers. The open question is whether these three numbers are the right ones.</p>
+<p>For most planted mistakes the answer of the program was silence, not a wrong statement. This is the wanted direction of error. The price is that a report with an unusual layout loses some of its statements, even when the model read it well.</p>
+<p>The weak place is the next line. The program accepts a result that stands one line below the name, because some reports print it there. In a normal table the next line belongs to another test. A model that slips by one row is therefore believed. The remedy seems simple: use the next line only when the rest of the first line holds no result, or stop at a line that begins with the name of another test. This was found by the measurement and is not yet changed in the program. Until then a user must compare each value with the report.</p>
+<p>One right statement in the row &quot;Limits from memory&quot; was an accident of the same family. The invented limit was equal to the printed result of that line, so the program found the number and accepted it as a limit.</p>
+<p>The list of phrases took out no harmless sentence, but it missed 4 of 10 of each unwanted kind. It is a second line of defence behind the prompt and must not be relied on. It also knows English only, so it does nothing for the other six languages. Longer lists would help a little. Whether a separate model for this task would do better was not tried.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Three made-up reports with 24 results are a small sample. The counts show kinds of failure and are not rates for real use.</li>
+<li>The mistakes were planted by a program. Real models may fail in other ways, for example by mixing two columns.</li>
+<li>The local path has been tested only against a stand-in for the model service.</li>
+<li>A unit that was copied wrongly is not noticed.</li>
+<li>The meaning of a test is not checked against any medical source.</li>
+<li>The word list on the page was not reviewed by a doctor.</li>
+<li>Printed ranges differ between laboratories and may not fit every patient. A value within the range can still matter, and a value outside it can be harmless.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p><strong>This is not a medical device and not medical advice.</strong> Results belong in a conversation with a doctor. The tool must not be used to decide on a treatment, to delay a visit, or to judge the health of another person. When a report itself marks something as urgent, the user should contact the clinic and not wait for an explanation.</p>
+<p>A medical report is private. With the local model the file stays on the computer. With the paid model it is sent to that service. The program stores neither the file nor the answer. The server accepts requests from the same computer only and has no login, so it must not be put on a public address.</p>
+<p>The example on the public page is made up, and that page has no model behind it.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>With Node.js 22 or newer, and without a model or network:</p>
+<pre><code>npm install
+npm test
+node research/check.mjs
+</code></pre>
+<p>The last command takes a few seconds. It writes <code>research/results.json</code>, with every count above and the names of the results and sentences that failed. The reports and sentences are in <code>research/reports.mjs</code>. A real evaluation would need reports that people agreed to share, a correct reading of each by two trained persons, and doctors who judge the explanations.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>B. J. Zikmund-Fisher, N. L. Exe, H. O. Witteman. Numeracy and Literacy Independently Predict Patients&#39; Ability to Identify Out-of-Range Test Results. Journal of Medical Internet Research 16(8), e187, 2014. <a href="https://doi.org/10.2196/jmir.3241">https://doi.org/10.2196/jmir.3241</a></li>
+<li>B. J. Zikmund-Fisher, A. M. Scherer, H. O. Witteman, and others. Graphics help patients distinguish between urgent and non-urgent deviations in laboratory test results. Journal of the American Medical Informatics Association 24(3), 2016. <a href="https://doi.org/10.1093/jamia/ocw169">https://doi.org/10.1093/jamia/ocw169</a></li>
+<li>K. Jeblick, B. Schachtner, J. Dexl, and others. ChatGPT makes medicine easy to swallow: an exploratory case study on simplified radiology reports. European Radiology 34(5), 2817-2825, 2023. <a href="https://doi.org/10.1007/s00330-023-10213-1">https://doi.org/10.1007/s00330-023-10213-1</a></li>
+<li>K. Singhal, S. Azizi, T. Tu, and others. Large language models encode clinical knowledge. Nature 620, 172-180, 2023. <a href="https://doi.org/10.1038/s41586-023-06291-2">https://doi.org/10.1038/s41586-023-06291-2</a></li>
+<li>P. Hager, F. Jungmann, R. Holland, and others. Evaluation and mitigation of the limitations of large language models in clinical decision-making. Nature Medicine 30(9), 2613-2622, 2024. <a href="https://doi.org/10.1038/s41591-024-03097-1">https://doi.org/10.1038/s41591-024-03097-1</a></li>
+<li>A. Pal, L. K. Umapathi, M. Sankarasubbu. Med-HALT: Medical Domain Hallucination Test for Large Language Models. 2023. <a href="https://arxiv.org/abs/2307.15343">https://arxiv.org/abs/2307.15343</a></li>
+<li>Z. Ji, N. Lee, R. Frieske, and others. Survey of Hallucination in Natural Language Generation. ACM Computing Surveys, 2022. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a></li>
+<li>A. H. Liu, K. Khandelwal, S. Subramanian, and others. Ministral 3. 2026. <a href="https://arxiv.org/abs/2601.08584">https://arxiv.org/abs/2601.08584</a></li>
+</ol>
+
+<p class="next"><a href="../code/">Back: Code and tests</a><a href="../limits/">Next: Limits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

@@ -15,8 +15,10 @@
 | `public/content.js` | The made-up report, the word list and the general questions |
 | `public/kit/` | Shared frame, typeface and icons |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `standin/` | A stand-in for Ollama, used by the tests |
 | `test/` | Tests |
+| `research/` | Made-up reports with planted mistakes, to test the checks (`check.mjs`), and the results |
 
 ## Settings
 
@@ -64,6 +66,8 @@ A small model makes more mistakes, so the program compares its reply with the te
 - The number that is compared comes from the printed result, not from a number the model may have changed
 - Findings and urgent notes are kept only when their words are in the report
 - Sentences that judge a result, name an illness for you or advise a treatment are taken out. This looks for English phrases, so it misses some, and it does not work in other languages
+
+The place looked at is the rest of the line and the next line, because some reports print a result below its name. A result that belongs to the next test can therefore pass.
 
 The page says how many things were left out. A photo has no text to compare with, so only the last rule and the rule about the printed result work there, and the page asks you to check every value.
 

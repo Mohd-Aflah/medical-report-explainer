@@ -30,7 +30,7 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../safety/">Safety choices</a><a href="../code/">Code and tests</a><a href="../limits/" aria-current="page">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../safety/">Safety choices</a><a href="../code/">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/" aria-current="page">Limits</a></aside>
 <article class="prose">
 <h1>Limits</h1>
 <p class="lead">What it cannot do, and the parts it is built on.</p>
@@ -40,6 +40,7 @@
 <li>It has not been clinically evaluated</li>
 <li>Small local models are weaker than Claude and make more mistakes. The free way was tested only against a stand-in for Ollama, not with a real model, and its quality has not been measured</li>
 <li>A local model needs a few GB of memory and can take minutes for one answer</li>
+<li>If the local model takes the result of the next line by mistake, the check does not always notice. In a test with made-up reports this gave 9 wrong statements in 24. Compare each value with your report</li>
 <li>The local model reads photos too, but the program cannot compare a photo with the reply. Check every value yourself, and use a PDF with text when you have one</li>
 <li>With Claude, the file is sent to Anthropic&#39;s API. With the local model it stays on your computer. The app itself stores nothing</li>
 <li>The word list was written for this project and has not been reviewed by a doctor</li>
@@ -63,7 +64,7 @@
 <h2 id="licence-and-copyright">Licence and copyright</h2>
 <p>Copyright © 2026 Mohammed Aflah (<a href="https://aflah.xyz">aflah.xyz</a>). Released under the <a href="https://github.com/Mohd-Aflah/medical-report-explainer/blob/main/LICENSE">MIT Licence</a>. Third-party parts keep their own licences.</p>
 
-<p class="next"><a href="../code/">Back: Code and tests</a></p>
+<p class="next"><a href="../paper/">Back: Research paper</a></p>
 </article>
 </div>
 </main>

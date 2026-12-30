@@ -2,7 +2,7 @@
 
 Understand a lab or scan report: each result in plain words, beside the range printed on the report, with questions to take to your doctor. With AI it reads the report itself, in seven languages. It explains a report. It does not diagnose.
 
-**Live:** https://reports.aflah.xyz/ · **Documentation:** https://reports.aflah.xyz/documentation/
+**Live:** https://reports.aflah.xyz/ · **Documentation:** https://reports.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 ![A made-up report explained](docs/pictures/explain.png)
 
@@ -72,6 +72,7 @@ The tests run the real server against stand-ins for Ollama and for the Claude AP
 - It has not been clinically evaluated
 - Small local models are weaker than Claude and make more mistakes. The free way was tested only against a stand-in for Ollama, not with a real model, and its quality has not been measured
 - A local model needs a few GB of memory and can take minutes for one answer
+- If the local model takes the result of the next line by mistake, the check does not always notice. In a test with made-up reports this gave 9 wrong statements in 24. Compare each value with your report
 - The local model reads photos too, but the program cannot compare a photo with the reply. Check every value yourself, and use a PDF with text when you have one
 - With Claude, the file is sent to Anthropic's API. With the local model it stays on your computer. The app itself stores nothing
 - The word list was written for this project and has not been reviewed by a doctor
@@ -90,6 +91,7 @@ The tests run the real server against stand-ins for Ollama and for the Claude AP
 | [Safety choices](https://reports.aflah.xyz/documentation/safety/) | What the program decides, and what the model is told not to do. |
 | [Code and tests](https://reports.aflah.xyz/documentation/code/) | Where everything is, and what the tests cover. |
 | [Limits](https://reports.aflah.xyz/documentation/limits/) | What it cannot do, and the parts it is built on. |
+| [Research paper](https://reports.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

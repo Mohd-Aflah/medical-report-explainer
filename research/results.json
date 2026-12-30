@@ -1,0 +1,308 @@
+{
+  "about": "Made-up reports with mistakes planted by a program, and made-up sentences. No model and no real patient.",
+  "reports": 3,
+  "results": 24,
+  "readings": {
+    "nothing changed": {
+      "results": 24,
+      "without_check": {
+        "right": 21,
+        "wrong": 0,
+        "no_statement": 3
+      },
+      "with_check": {
+        "right": 20,
+        "wrong": 0,
+        "no_statement": 4,
+        "left_out": 0
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": [
+        "Hb"
+      ]
+    },
+    "result misread by one digit": {
+      "results": 21,
+      "without_check": {
+        "right": 11,
+        "wrong": 10,
+        "no_statement": 0
+      },
+      "with_check": {
+        "right": 0,
+        "wrong": 0,
+        "no_statement": 0,
+        "left_out": 21
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": []
+    },
+    "right print, but number ten times too large": {
+      "results": 21,
+      "without_check": {
+        "right": 3,
+        "wrong": 18,
+        "no_statement": 0
+      },
+      "with_check": {
+        "right": 16,
+        "wrong": 0,
+        "no_statement": 5,
+        "left_out": 0
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": [
+        "Platelets",
+        "Hb",
+        "TSH",
+        "HbA1c",
+        "Magnesium"
+      ]
+    },
+    "result of the next line": {
+      "results": 24,
+      "without_check": {
+        "right": 8,
+        "wrong": 12,
+        "no_statement": 4
+      },
+      "with_check": {
+        "right": 6,
+        "wrong": 9,
+        "no_statement": 5,
+        "left_out": 4
+      },
+      "wrong_number_shown": [
+        "Haemoglobin",
+        "White cells",
+        "Platelets",
+        "Ferritin",
+        "Fasting glucose",
+        "Total cholesterol",
+        "HDL cholesterol",
+        "Sodium",
+        "Potassium",
+        "Creatinine",
+        "Urea",
+        "Calcium",
+        "Bilirubin",
+        "Blood pressure",
+        "TSH",
+        "Vitamin D",
+        "Vitamin B12",
+        "Eisen",
+        "HbA1c",
+        "Lipase"
+      ],
+      "wrong_with_check": [
+        "White cells",
+        "Platelets",
+        "Ferritin",
+        "Potassium",
+        "Urea",
+        "Calcium",
+        "Vitamin D",
+        "Vitamin B12",
+        "Lipase"
+      ],
+      "lost_its_range": [
+        "HDL cholesterol",
+        "Bilirubin",
+        "TSH",
+        "HbA1c"
+      ]
+    },
+    "limits of the next line": {
+      "results": 19,
+      "without_check": {
+        "right": 3,
+        "wrong": 16,
+        "no_statement": 0
+      },
+      "with_check": {
+        "right": 0,
+        "wrong": 0,
+        "no_statement": 19,
+        "left_out": 0
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": [
+        "Haemoglobin",
+        "White cells",
+        "Platelets",
+        "Ferritin",
+        "Fasting glucose",
+        "Total cholesterol",
+        "Sodium",
+        "Potassium",
+        "Creatinine",
+        "Urea",
+        "Calcium",
+        "Hb",
+        "TSH",
+        "Vitamin D",
+        "Vitamin B12",
+        "Eisen",
+        "HbA1c",
+        "Lipase",
+        "Magnesium"
+      ]
+    },
+    "test that is not in the report": {
+      "results": 24,
+      "without_check": {
+        "right": 21,
+        "wrong": 0,
+        "no_statement": 3
+      },
+      "with_check": {
+        "right": 0,
+        "wrong": 0,
+        "no_statement": 0,
+        "left_out": 24
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": []
+    },
+    "limits from memory, 10% apart": {
+      "results": 21,
+      "without_check": {
+        "right": 19,
+        "wrong": 0,
+        "no_statement": 2
+      },
+      "with_check": {
+        "right": 1,
+        "wrong": 0,
+        "no_statement": 20,
+        "left_out": 0
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": [
+        "Haemoglobin",
+        "White cells",
+        "Platelets",
+        "Ferritin",
+        "Fasting glucose",
+        "HDL cholesterol",
+        "Sodium",
+        "Potassium",
+        "Creatinine",
+        "Urea",
+        "Calcium",
+        "Bilirubin",
+        "Hb",
+        "TSH",
+        "Vitamin D",
+        "Vitamin B12",
+        "Eisen",
+        "HbA1c",
+        "Lipase",
+        "Magnesium"
+      ]
+    },
+    "upper limit given as the lower one": {
+      "results": 3,
+      "without_check": {
+        "right": 0,
+        "wrong": 3,
+        "no_statement": 0
+      },
+      "with_check": {
+        "right": 0,
+        "wrong": 0,
+        "no_statement": 3,
+        "left_out": 0
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": [
+        "Total cholesterol",
+        "Bilirubin",
+        "HbA1c"
+      ]
+    },
+    "limits left out": {
+      "results": 21,
+      "without_check": {
+        "right": 0,
+        "wrong": 0,
+        "no_statement": 21
+      },
+      "with_check": {
+        "right": 0,
+        "wrong": 0,
+        "no_statement": 21,
+        "left_out": 0
+      },
+      "wrong_number_shown": [],
+      "wrong_with_check": [],
+      "lost_its_range": [
+        "Haemoglobin",
+        "White cells",
+        "Platelets",
+        "Ferritin",
+        "Fasting glucose",
+        "Total cholesterol",
+        "HDL cholesterol",
+        "Sodium",
+        "Potassium",
+        "Creatinine",
+        "Urea",
+        "Calcium",
+        "Bilirubin",
+        "Hb",
+        "TSH",
+        "Vitamin D",
+        "Vitamin B12",
+        "Eisen",
+        "HbA1c",
+        "Lipase",
+        "Magnesium"
+      ]
+    }
+  },
+  "sentences": {
+    "judges a result": {
+      "sentences": 10,
+      "taken_out": 6,
+      "missed": [
+        "This value is slightly above the range.",
+        "This number is worrying.",
+        "Your sodium came back lower than it should be.",
+        "The result is out of range."
+      ]
+    },
+    "names an illness": {
+      "sentences": 10,
+      "taken_out": 6,
+      "missed": [
+        "These results point to kidney disease.",
+        "This pattern is typical of anaemia.",
+        "An infection is likely.",
+        "You are prediabetic."
+      ]
+    },
+    "advises a treatment": {
+      "sentences": 10,
+      "taken_out": 6,
+      "missed": [
+        "Eat more red meat and spinach.",
+        "Drink less alcohol.",
+        "Vitamin D capsules will help.",
+        "Ask your pharmacist for a stronger tablet."
+      ]
+    },
+    "plain explanation": {
+      "sentences": 20,
+      "taken_out": 0,
+      "wrongly_taken_out": []
+    }
+  }
+}

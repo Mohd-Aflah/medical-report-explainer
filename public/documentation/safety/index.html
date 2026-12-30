@@ -30,7 +30,7 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../safety/" aria-current="page">Safety choices</a><a href="../code/">Code and tests</a><a href="../limits/">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../safety/" aria-current="page">Safety choices</a><a href="../code/">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits</a></aside>
 <article class="prose">
 <h1>Safety choices</h1>
 <p class="lead">What the program decides, and what the model is told not to do.</p>
@@ -51,6 +51,7 @@
 <li>Findings and urgent notes are kept only when their words are in the report</li>
 <li>Sentences that judge a result, name an illness for you or advise a treatment are taken out. This looks for English phrases, so it misses some, and it does not work in other languages</li>
 </ul>
+<p>The place looked at is the rest of the line and the next line, because some reports print a result below its name. A result that belongs to the next test can therefore pass.</p>
 <p>The page says how many things were left out. A photo has no text to compare with, so only the last rule and the rule about the printed result work there, and the page asks you to check every value.</p>
 
 <h2 id="how-a-value-is-compared">How a value is compared</h2>
