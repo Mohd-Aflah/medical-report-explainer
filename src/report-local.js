@@ -6,7 +6,7 @@ import { SCHEMA, SYSTEM, UserError, kind } from './report.js';
 
 const flat = (s) => s.replace(/\s+/g, ' ').trim(),
   /** Sentences, where a full stop inside a number does not end one. */
-  sentences = (s) => s.match(/.+?[.!?]+(?=\s|$)\s*|.+$/g) ?? [];
+  sentences = (s) => s.match(/(?:.+?[.!?]+(?=\s|$)\s*)|(?:.+$)/g) ?? [];
 /*
  * English sentences that judge a result, name an illness or advise a treatment. The rules are wide on purpose: a harmless
  * sentence that is lost does less damage than a verdict that is shown. Not every such sentence is found.
