@@ -10,10 +10,12 @@ const MAX = 20 * 1024 * 1024;
 export const createServer = (client) => {
   const choose = typeof client === 'function' ? client : async () => client;
   return http.createServer(async (req, res) => {
-    const json = (code, data) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(data)),
-      url = new URL(req.url, 'http://localhost'),
-      path = url.pathname;
+    const json = (code, data) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(data));
     res.setHeader('x-content-type-options', 'nosniff');
+    // An address that cannot be read, such as "//", finds nothing. Unchecked, it would stop the whole server.
+    if (!URL.canParse(req.url, 'http://localhost')) return json(404, { error: 'Not found.' });
+    const url = new URL(req.url, 'http://localhost'),
+      path = url.pathname;
     try {
       if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host ?? ''))
         return json(403, { error: 'Open this app through localhost.' });

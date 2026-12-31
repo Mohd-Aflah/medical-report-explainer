@@ -99,3 +99,15 @@ test('wrong files, other documents, bad replies and other sites are refused', as
   assert.match((await send('%PDF-'))[1].error, /declined/);
   assert.equal((await send('%PDF-', '', { origin: 'https://evil.example' }))[0], 403);
 });
+test('an address that cannot be read finds nothing, and the server keeps running', async () => {
+  const get = (path, headers) =>
+    new Promise((done, fail) => {
+      const q = http.request(base, { path, headers }, (r) => done(r.resume().statusCode));
+      q.setTimeout(2000, () => q.destroy(new Error(`no answer for ${path}`)));
+      q.on('error', fail).end();
+    });
+  assert.equal(await get('//'), 404);
+  assert.equal(await get('http://['), 404);
+  assert.equal(await get('/'), 200);
+  assert.equal(await get('/', { host: 'reports.example' }), 403);
+});
