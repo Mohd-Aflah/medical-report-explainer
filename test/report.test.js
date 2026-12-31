@@ -36,6 +36,29 @@ test('ranges read well', () => {
   assert.equal(rangeText({ low: null, high: 200, unit: 'mg/dL' }), 'up to 200 mg/dL');
   assert.equal(rangeText({ low: null, high: null }), 'none printed');
 });
+test('a value equal to a limit is within the range, and a limit of 0 is a limit', () => {
+  const s = (value, low, high) => status({ value, low, high });
+  assert.deepEqual([s(6, 4, 6), s(200, null, 200), s(40, 40, null)], ['normal', 'normal', 'normal']);
+  assert.deepEqual([s(200.1, null, 200), s(39.9, 40, null)], ['high', 'low']);
+  assert.deepEqual([s(-0.1, 0, 5), s(0, 0, 5), s(0.1, null, 0), s(0, 0, null)], ['low', 'normal', 'high', 'normal']);
+  assert.deepEqual([s(-3.2, -2, 2), s(-2, -2, 2), s(-1, -10, -2)], ['low', 'normal', 'high']);
+  assert.equal(rangeText({ low: 0, high: 5 }), '0 to 5');
+  assert.equal(rangeText({ low: 40, high: null, unit: 'mg/dL' }), '40 mg/dL or more');
+});
+test('a result is never compared when its range is uncertain or a number came as text', () => {
+  assert.equal(status({ value: 3, low: 4, high: 6, unsure: true }), 'unknown');
+  assert.equal(track({ value: 3, low: 4, high: 6, unsure: true }), null);
+  for (const t of [
+    { value: '3', low: 4, high: 6 },
+    { value: NaN, low: 4, high: 6 },
+    { value: 3, low: '4', high: '6' },
+    { value: 3, low: undefined, high: undefined },
+  ])
+    assert.equal(status(t), 'unknown');
+  // One printed limit is enough to compare, but not to draw the bar.
+  assert.equal(status({ value: 3, low: 4, high: null }), 'low');
+  assert.equal(track({ value: 3, low: 4, high: null }), null);
+});
 const good = { title: 'Blood test', summary: 'x', urgent: null, tests: [], findings: [], questions: [] };
 let reply = { is_medical_report: true, ...good },
   stop = 'end_turn',
@@ -59,7 +82,11 @@ const fake = http.createServer(async (q, r) => {
       },
     },
     { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
-    { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: JSON.stringify(reply) } },
+    {
+      type: 'content_block_delta',
+      index: 0,
+      delta: { type: 'text_delta', text: typeof reply === 'string' ? reply : JSON.stringify(reply) },
+    },
     { type: 'content_block_stop', index: 0 },
     { type: 'message_delta', delta: { stop_reason: stop }, usage: { output_tokens: 1 } },
     { type: 'message_stop' },
@@ -110,4 +137,34 @@ test('an address that cannot be read finds nothing, and the server keeps running
   assert.equal(await get('http://['), 404);
   assert.equal(await get('/'), 200);
   assert.equal(await get('/', { host: 'reports.example' }), 403);
+});
+test('a reply that is cut off or cannot be read is not shown', async () => {
+  reply = { is_medical_report: true, ...good };
+  stop = 'max_tokens';
+  assert.deepEqual(await send('%PDF-'), [
+    422,
+    { error: 'This report is too long to explain in one go. Try a few pages at a time.' },
+  ]);
+  stop = 'pause_turn';
+  assert.deepEqual(await send('%PDF-'), [422, { error: 'The explanation came back incomplete. Try again.' }]);
+  stop = 'end_turn';
+  reply = '{"is_medical_report":true,"title":"Blood';
+  assert.deepEqual(await send('%PDF-'), [422, { error: 'The explanation came back incomplete. Try again.' }]);
+  reply = { is_medical_report: true, ...good };
+});
+test('a PDF is sent as a document and a picture as a picture, and a picture over 7 MB is not sent', async () => {
+  const sent = async (bytes) => {
+    assert.equal((await send(Buffer.from(bytes)))[0], 200);
+    const [{ type, source }] = last.messages[0].content;
+    return [type, source.media_type];
+  };
+  assert.deepEqual(await sent('%PDF-1.7'), ['document', 'application/pdf']);
+  assert.deepEqual(await sent([255, 216, 255, 224]), ['image', 'image/jpeg']);
+  assert.deepEqual(await sent([137, 80, 78, 71, 13, 10, 26, 10]), ['image', 'image/png']);
+  assert.deepEqual(await sent('RIFF0000WEBP'), ['image', 'image/webp']);
+  last = null;
+  const big = Buffer.alloc(7 * 1024 * 1024 + 1);
+  big.set([255, 216, 255]);
+  assert.deepEqual(await send(big), [422, { error: 'That picture is too large. The limit for pictures is 7 MB.' }]);
+  assert.equal(last, null);
 });

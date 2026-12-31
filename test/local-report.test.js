@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Local } from '../src/local.js';
 import { careful, printedTest } from '../src/report-local.js';
+import { readings } from '../src/place.js';
 import { FOURTH } from '../research/sentences-new.mjs';
 import * as NEW from '../research/reports-new.mjs';
 import { createServer } from '../src/server.js';
@@ -111,6 +112,29 @@ const says = (text, name, printed, value, low = null, high = null) => {
   const x = printedTest(t(name, printed, value, low, high), text);
   return x ? (x.unsure ? 'unsure' : status(x)) : 'out';
 };
+test('a comma in a printed number is read as thousands, as a decimal, or both ways when it could be either', () => {
+  const ways = (n) => [...new Set(readings(n).filter(Number.isFinite))];
+  assert.deepEqual(ways('262,000'), [262000, 262]);
+  assert.deepEqual(ways('1,250'), [1250, 1.25]);
+  assert.deepEqual(ways('11,2'), [11.2]);
+  assert.deepEqual(ways('12,50'), [12.5]);
+  assert.deepEqual(ways('1,234,567'), [1234567]);
+  assert.deepEqual(ways('1,234.5'), [1234.5]);
+  assert.deepEqual(ways('-0,5'), [-0.5]);
+  assert.deepEqual(ways('-3.2'), [-3.2]);
+});
+test('a result below zero, in per cent or beside a unit with figures is compared with its own range', () => {
+  assert.equal(says('Base excess -3.2 mmol/L -2.0 - 2.0', 'Base excess', '-3.2', -3.2, -2, 2), 'low');
+  assert.equal(says('Base excess -1.0 mmol/L -2.0 to 2.0', 'Base excess', '-1.0', -1, -2, 2), 'normal');
+  assert.equal(says('BE -12 mmol/L -10 - -2', 'BE', '-12', -12, -10, -2), 'low');
+  assert.equal(says('HbA1c 6.1% 4.0 - 5.6%', 'HbA1c', '6.1', 6.1, 4, 5.6), 'high');
+  assert.equal(says('WBC 7.2 x10^9/L 4.0 - 11.0', 'WBC', '7.2', 7.2, 4, 11), 'normal');
+  assert.equal(says('Glucose 5.5 mmol/L 3.9 - 5.5', 'Glucose', '5.5', 5.5, 3.9, 5.5), 'normal');
+  // The number that is compared comes from the print, whatever the model says it is.
+  assert.equal(says('Sodium 133 mmol/L 135 - 145', 'Sodium', '133', 138, 135, 145), 'low');
+  // A thousands comma in the result but none in the range leaves two readings, so nothing is said.
+  assert.equal(says('WBC 9,800 /uL 4000 - 11000', 'WBC', '9,800', 9800, 4000, 11000), 'unsure');
+});
 test('the result of another line, or a limit given as the result, is left out', () => {
   assert.equal(says(REPORT, 'Haemoglobin', '9', 9, 12, 15.5), 'out');
   assert.equal(says(REPORT, 'Ferritin', '262,000', 262000, 13, 150), 'out');
