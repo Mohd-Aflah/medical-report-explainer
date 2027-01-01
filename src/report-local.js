@@ -83,7 +83,7 @@ const EXPLAINS =
 const number = (n) => /^-?\d+([.,]\d+)*$/.test(n);
 /**
  * The printed result as a number. The number of the model counts only when the print can be read that way. Null for words,
- * ratios and signs such as <, and when a comma leaves two ways to read it.
+ * ratios and signs such as <, and when a comma or a point leaves two ways to read it.
  */
 function readResult({ printed, value }) {
   const n = printed.trim();
@@ -92,7 +92,7 @@ function readResult({ printed, value }) {
   if (all.includes(value)) return value;
   return new Set(all).size === 1 ? all[0] : null;
 }
-/** Whether the result means the same however its commas are read, and the limits of the model are the printed ones. */
+/** Whether the result means the same however commas and points are read, and the model gave the printed limits. */
 function agrees(t, printed) {
   const ways = [0, 1]
     .map((i) => {

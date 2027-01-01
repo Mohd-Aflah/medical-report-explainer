@@ -123,6 +123,23 @@ test('a comma in a printed number is read as thousands, as a decimal, or both wa
   assert.deepEqual(ways('-0,5'), [-0.5]);
   assert.deepEqual(ways('-3.2'), [-3.2]);
 });
+test('a point in a printed number is read as thousands, as a decimal, or both ways when it could be either', () => {
+  const ways = (n) => [...new Set(readings(n).filter(Number.isFinite))];
+  assert.deepEqual(ways('9.800'), [9.8, 9800]);
+  assert.deepEqual(ways('262.000'), [262, 262000]);
+  assert.deepEqual(ways('1.015'), [1.015, 1015]);
+  assert.deepEqual(ways('-9.800'), [-9.8, -9800]);
+  assert.deepEqual(ways('1.200,5'), [1200.5]);
+  assert.deepEqual(ways('1.234.567'), [1234567]);
+  // A number that starts with 0, or has no group of three figures after the point, is only a decimal.
+  assert.deepEqual(ways('0.450'), [0.45]);
+  assert.deepEqual(ways('12.50'), [12.5]);
+  assert.deepEqual(ways('11.2'), [11.2]);
+  assert.deepEqual(ways('1234.567'), [1234.567]);
+  // The second reading is the one with a point for thousands and a comma for the decimal.
+  assert.deepEqual([readings('9.800')[1], readings('1.200,5')[1]], [9800, 1200.5]);
+  assert.deepEqual(readings('0.450'), [0.45, 0.45]);
+});
 test('a result below zero, in per cent or beside a unit with figures is compared with its own range', () => {
   assert.equal(says('Base excess -3.2 mmol/L -2.0 - 2.0', 'Base excess', '-3.2', -3.2, -2, 2), 'low');
   assert.equal(says('Base excess -1.0 mmol/L -2.0 to 2.0', 'Base excess', '-1.0', -1, -2, 2), 'normal');
@@ -134,6 +151,25 @@ test('a result below zero, in per cent or beside a unit with figures is compared
   assert.equal(says('Sodium 133 mmol/L 135 - 145', 'Sodium', '133', 138, 135, 145), 'low');
   // A thousands comma in the result but none in the range leaves two readings, so nothing is said.
   assert.equal(says('WBC 9,800 /uL 4000 - 11000', 'WBC', '9,800', 9800, 4000, 11000), 'unsure');
+});
+test('a result with a point for thousands is compared only when both readings give the same answer', () => {
+  // As 9.8 it would be called low, as 9800 it is within the range. So nothing is said, whatever the model gives.
+  assert.equal(says('Leukozyten 9.800 /µl 4000 - 11000', 'Leukozyten', '9.800', 9800, 4000, 11000), 'unsure');
+  assert.equal(says('Leukozyten 9.800 /µl 4000 - 11000', 'Leukozyten', '9.800', 9.8, 4000, 11000), 'unsure');
+  assert.equal(says('Cobalamin 1.234 pg/mL 200 - 900', 'Cobalamin', '1.234', 1.234, 200, 900), 'unsure');
+  // A result and a range that are printed alike give the same answer both ways.
+  assert.equal(says('Leukozyten 9.800 /µl 4.000 - 11.000', 'Leukozyten', '9.800', 9800, 4000, 11000), 'normal');
+  assert.equal(says('Leukozyten 12.400 /µl 4.000 - 11.000', 'Leukozyten', '12.400', 12400, 4000, 11000), 'high');
+  assert.equal(says('LDH 1.200,5 U/l 120,0 - 250,0', 'LDH', '1.200,5', 1200.5, 120, 250), 'high');
+  assert.equal(says('TSH 2.350 uIU/mL 0.450 - 4.500', 'TSH', '2.350', 2.35, 0.45, 4.5), 'normal');
+  assert.equal(says('TSH 5.350 uIU/mL 0.450 - 4.500', 'TSH', '5.350', 5.35, 0.45, 4.5), 'high');
+  assert.equal(says('TSH 0.350 uIU/mL 0.450 - 4.500', 'TSH', '0.350', 0.35, 0.45, 4.5), 'low');
+  assert.equal(says('Specific gravity 1.015 1.005 - 1.030', 'Specific gravity', '1.015', 1.015, 1.005, 1.03), 'normal');
+  // The cost: three decimals in the result and two in the range leave two readings, so nothing is said.
+  assert.equal(says('Calcium 2.350 mmol/L 2.15 - 2.55', 'Calcium', '2.350', 2.35, 2.15, 2.55), 'unsure');
+  // The number of the model counts when the print can be read that way, and no other number does.
+  assert.equal(printedTest(t('Leukozyten', '9.800', 9800, null, null), 'Leukozyten 9.800 /µl').value, 9800);
+  assert.equal(printedTest(t('Leukozyten', '9.800', 98, null, null), 'Leukozyten 9.800 /µl').value, null);
 });
 test('the result of another line, or a limit given as the result, is left out', () => {
   assert.equal(says(REPORT, 'Haemoglobin', '9', 9, 12, 15.5), 'out');

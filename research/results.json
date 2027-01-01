@@ -333,14 +333,15 @@
           "no_statement": 1
         },
         "with_check": {
-          "right": 17,
+          "right": 16,
           "wrong": 0,
-          "no_statement": 10,
+          "no_statement": 11,
           "left_out": 0
         },
         "wrong_number_shown": [],
         "wrong_with_check": [],
         "lost_its_range": [
+          "Specific gravity",
           "Albumin",
           "Total protein",
           "ALT",

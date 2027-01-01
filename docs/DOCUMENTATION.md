@@ -65,7 +65,7 @@ A small model makes more mistakes, so the program compares its reply with the te
 - The result must be the first number after the name of the test. A later number, a limit or the result of another line is not accepted, and the test is left out
 - The line below counts only when the line with the name holds no number, the line below starts with the result, and no second number follows under it. Otherwise it could belong to another test
 - The range must stand on the same line as the result, or directly below it
-- A result is shown without high or low when more than one number or range could be meant: a column of earlier results, steps such as "deficient" and "enough", ranges for men and women, a name that is longer in the report, a comma that can be read in two ways, or a mark of the lab that says the opposite
+- A result is shown without high or low when more than one number or range could be meant: a column of earlier results, steps such as "deficient" and "enough", ranges for men and women, a name that is longer in the report, a comma or a point that can be read in two ways, or a mark of the lab that says the opposite
 - The limits of the model must be the same as the printed ones. The number that is compared comes from the print
 - Findings and urgent notes are kept only when their words are in the report
 

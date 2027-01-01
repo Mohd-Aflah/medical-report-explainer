@@ -19,12 +19,17 @@ const N = String.raw`\d+(?:[.,]\d+)*`,
 const escaped = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
   flat = (s) => s.replace(/\s+/g, ' ').trim(),
   loose = (s) => flat(s).split(' ').map(escaped).join('\\s+');
-/** Every way to read a printed number: 262,000 as thousands or as a decimal, 11,2 only as a decimal. */
+/**
+ * Every way to read a printed number. The first reading takes a comma for thousands and a point for the decimal, the
+ * second a point for thousands and a comma for the decimal. So 262,000 and 9.800 are read as thousands and as a decimal,
+ * and 11,2 and 0.450 only as a decimal: a number that starts with 0 has no thousands.
+ */
 export function readings(n) {
   const digits = n.replace(/^-/, ''),
     sign = n.startsWith('-') ? -1 : 1,
-    dots = /^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(digits) ? digits.replace(/,/g, '') : digits;
-  return [Number(dots) * sign, Number(digits.replace(',', '.')) * sign];
+    dots = /^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(digits) ? digits.replace(/,/g, '') : digits,
+    commas = /^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(digits) ? digits.replace(/\./g, '') : digits;
+  return [Number(dots) * sign, Number(commas.replace(',', '.')) * sign];
 }
 /** All ranges in a piece of text, and what is left when they are taken out. */
 function ranges(text) {
