@@ -8,6 +8,7 @@ The project has no numbered releases yet. Earlier changes are listed by the date
 
 ### Fixed
 
+- In "Compare values", a typed `9,800` was read as 9.8 and called below the range. A number with a comma or a point before exactly three figures, such as `9,800` or `1.015`, is no longer guessed. The row is not compared, and the page says what to type instead: `9800` for thousands or `9.8` for a decimal. A number that starts with 0, such as `0.450`, is read as a decimal as before.
 - A request to an address that cannot be read, such as `//`, stopped the whole local server. It now gets "Not found" and the server keeps running.
 - A result printed with a point for thousands, such as `9.800` beside the range `4000 - 11000`, was read as 9.8 and called low. A point before three figures is now read both ways, like a comma, and the result is called high, low or within the range only when both readings give the same answer. A result such as `2.350` beside the range `2.15 - 2.55` is therefore shown without a comparison.
 

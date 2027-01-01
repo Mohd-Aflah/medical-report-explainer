@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import Anthropic from '@anthropic-ai/sdk';
 import { createServer } from '../src/server.js';
-import { status, track, rangeText } from '../public/range.js';
+import { status, track, rangeText, typed, entered, retype } from '../public/range.js';
 test('values are compared with the printed range', () => {
   const s = (value, low, high) => status({ value, low, high });
   assert.equal(s(5, 4, 6), 'normal');
@@ -58,6 +58,45 @@ test('a result is never compared when its range is uncertain or a number came as
   // One printed limit is enough to compare, but not to draw the bar.
   assert.equal(status({ value: 3, low: 4, high: null }), 'low');
   assert.equal(track({ value: 3, low: 4, high: null }), null);
+});
+test('a typed number is read, and one that could be thousands or a decimal is not guessed', () => {
+  assert.deepEqual(['9800', ' 9.8 ', '9,8', '-3,2', '9.80', '12,5'].map(typed), [9800, 9.8, 9.8, -3.2, 9.8, 12.5]);
+  assert.deepEqual(['', 'abc', '<5', '1,234,567', '1.200,5', '9.8.1'].map(typed), [null, null, null, null, null, null]);
+  // 9,800 was read as 9.8. It could as well be 9800.
+  for (const text of ['9,800', '9.800', '-9,800', ' 262.000 ', '1.015', '2,350']) assert.equal(typed(text), null, text);
+  // A number that starts with 0 has no thousands, and a group of thousands has no more than three figures before it.
+  assert.deepEqual(['0.450', '0,450', '-0.125', '1.0150'].map(typed), [0.45, 0.45, -0.125, 1.015]);
+  assert.equal(typed('1234.567'), 1234.567);
+});
+test('a row with a number that could be read in two ways is not compared', () => {
+  // Typed as 9,800 the value was read as 9.8 and called below the range.
+  const row = entered({ value: '9,800', low: '4000', high: '11000' });
+  assert.deepEqual([row.value, row.unclear, status(row), track(row)], [null, '9,800', 'unknown', null]);
+  // A limit that is not read must not leave the other limit to decide. 3000 is under 11000, but it may be below 4,000.
+  const limit = entered({ value: '3000', low: ' 4,000', high: '11000' });
+  assert.deepEqual([limit.value, limit.unclear, status(limit)], [null, '4,000', 'unknown']);
+  assert.deepEqual(entered({ value: '9800', low: '4000', high: '11000' }), {
+    value: 9800,
+    low: 4000,
+    high: 11000,
+    unclear: null,
+  });
+  assert.deepEqual(entered({ value: 'abc', low: '', high: '11' }), { value: null, low: null, high: 11, unclear: null });
+  assert.equal(status(entered({ value: '2,35', low: '2.15', high: '2.55' })), 'normal');
+});
+test('the page says what to type in place of a number that could be read in two ways', () => {
+  assert.equal(retype('9,800'), 'Type 9800 for thousands or 9.8 for a decimal');
+  assert.equal(retype('1.015'), 'Type 1015 for thousands or 1.0150 for a decimal');
+  assert.equal(retype('-100,000'), 'Type -100000 for thousands or -100 for a decimal');
+  // Both numbers that it offers are read, so neither leads back to the same message.
+  for (const text of ['9,800', '9.805', '1.015', '262,000', '-2.350', '10,000']) {
+    const [, thousands, decimal] = retype(text).match(/^Type (\S+) for thousands or (\S+) for a decimal$/);
+    assert.deepEqual(
+      [typed(thousands), typed(decimal)],
+      [Number(text.replace(/[.,]/, '')), Number(text.replace(',', '.'))],
+      text,
+    );
+  }
 });
 const good = { title: 'Blood test', summary: 'x', urgent: null, tests: [], findings: [], questions: [] };
 let reply = { is_medical_report: true, ...good },

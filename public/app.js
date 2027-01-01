@@ -1,5 +1,5 @@
 // Browser side. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
-import { status, track, rangeText } from './range.js';
+import { status, track, rangeText, entered, retype } from './range.js';
 import { ASK, EXAMPLE, WORDS } from './content.js';
 import { pdfText } from './pdf.js';
 const $ = (id) => document.getElementById(id),
@@ -155,14 +155,13 @@ $('file').onchange = async (e) => {
 };
 
 // Compare values
-const number = (text) => (/^\s*-?\d+([.,]\d+)?\s*$/.test(text) ? Number(text.trim().replace(',', '.')) : null),
-  FIELDS = [
-    ['name', 'Test'],
-    ['value', 'Value'],
-    ['low', 'Range from'],
-    ['high', 'Range to'],
-    ['unit', 'Unit'],
-  ];
+const FIELDS = [
+  ['name', 'Test'],
+  ['value', 'Value'],
+  ['low', 'Range from'],
+  ['high', 'Range to'],
+  ['unit', 'Unit'],
+];
 let rows = [];
 function row(given = {}) {
   const boxes = Object.fromEntries(
@@ -178,16 +177,17 @@ function row(given = {}) {
     read = () => ({
       name: boxes.name.value.trim(),
       unit: boxes.unit.value.trim(),
-      value: number(boxes.value.value),
-      low: number(boxes.low.value),
-      high: number(boxes.high.value),
+      ...entered({ value: boxes.value.value, low: boxes.low.value, high: boxes.high.value }),
     }),
     tell = () => {
       const t = read(),
         line = bar(t),
         s = status(t);
       says.className = s;
-      says.replaceChildren(...(line ? [line] : []), el('span', 'word', t.value === null ? 'Type a number' : WORD[s]));
+      says.replaceChildren(
+        ...(line ? [line] : []),
+        el('span', 'word', t.unclear ? retype(t.unclear) : t.value === null ? 'Type a number' : WORD[s]),
+      );
       count();
     };
   for (const box of Object.values(boxes)) box.oninput = tell;
