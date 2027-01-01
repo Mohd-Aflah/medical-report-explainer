@@ -71,14 +71,14 @@
 <li>The range must stand on the same line or directly below.</li>
 <li>If no such place exists, the test is left out and counted.</li>
 </ol>
-<p><strong>Certain or not.</strong> A result with a place is shown, but it is compared only when nothing is in doubt. It is not compared when there is a second number or range, when a range is meant for a group such as women, when the report uses a longer name, when a comma can be read in two ways that lead to different answers, when a mark of the laboratory says the opposite, or when the limits of the model are not the printed ones. The page then says that the result was not compared. Results from a photo are never compared, because there is no text to check them with.</p>
+<p><strong>Certain or not.</strong> A result with a place is shown, but it is compared only when nothing is in doubt. It is not compared when there is a second number or range, when a range is meant for a group such as women, when the report uses a longer name, when a comma or a point can be read in two ways that lead to different answers, when a mark of the laboratory says the opposite, or when the limits of the model are not the printed ones. The page then says that the result was not compared. Results from a photo are never compared, because there is no text to check them with.</p>
 <p><strong>Sentences.</strong> The overview at the top of the page is written by the program. An English explanation of a test must have the form of one, such as &quot;is a protein&quot; or &quot;measures sugar&quot;, and must not match lists of phrases for verdicts, guesses, illnesses and advice. Findings and urgent notes are kept only when their words stand in the report.</p>
 <p>The reply of the paid model does not go through these checks. Only the comparison with the range is the same.</p>
 
 <h2 id="experiments">Experiments</h2>
 <p><code>research/check.mjs</code> takes the correct reading of each result and plants one mistake at a time by rule. It then asks what the page would say: the right statement, a wrong statement, no statement, or nothing because the test was left out. This was done in three ways: without any check of the reply, which is the baseline, with the first version of the program, and with the corrected one. The first version is commit 72bd467 of the repository. Its counts are kept in <code>research/results-before.json</code>.</p>
 <p>The made-up sentences are given one at a time as the explanation of a test, to see whether they are still there afterwards. Each set of sentences was counted when it was run for the first time. After sets 1, 2 and 3 the rules were changed, and a new set was written.</p>
-<p>The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 47 automatic tests run the program against stand-ins for both models.</p>
+<p>The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 52 automatic tests run the program against stand-ins for both models.</p>
 
 <h2 id="results">Results</h2>
 <p><strong>Wrong statements of high, low or within the range</strong></p>

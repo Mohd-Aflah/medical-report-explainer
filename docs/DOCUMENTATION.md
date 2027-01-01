@@ -9,7 +9,7 @@
 | `src/local.js` | Talks to the local model, checks its replies, and chooses between it and Claude |
 | `src/report-local.js` | Reads a report with the local model and checks the reply against the report |
 | `src/files.js` | Hands out the files in `public/` and nothing else |
-| `public/range.js` | High, low and normal, and the range bars |
+| `public/range.js` | High, low and normal, the range bars, and how typed numbers are read |
 | `public/app.js` | The page |
 | `public/pdf.js` | Takes the text out of a PDF, for the local model |
 | `public/content.js` | The made-up report, the word list and the general questions |

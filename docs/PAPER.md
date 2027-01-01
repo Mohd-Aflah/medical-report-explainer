@@ -53,7 +53,7 @@ The first set showed the faults and was used to correct them, so good results on
 3. The range must stand on the same line or directly below.
 4. If no such place exists, the test is left out and counted.
 
-**Certain or not.** A result with a place is shown, but it is compared only when nothing is in doubt. It is not compared when there is a second number or range, when a range is meant for a group such as women, when the report uses a longer name, when a comma can be read in two ways that lead to different answers, when a mark of the laboratory says the opposite, or when the limits of the model are not the printed ones. The page then says that the result was not compared. Results from a photo are never compared, because there is no text to check them with.
+**Certain or not.** A result with a place is shown, but it is compared only when nothing is in doubt. It is not compared when there is a second number or range, when a range is meant for a group such as women, when the report uses a longer name, when a comma or a point can be read in two ways that lead to different answers, when a mark of the laboratory says the opposite, or when the limits of the model are not the printed ones. The page then says that the result was not compared. Results from a photo are never compared, because there is no text to check them with.
 
 **Sentences.** The overview at the top of the page is written by the program. An English explanation of a test must have the form of one, such as "is a protein" or "measures sugar", and must not match lists of phrases for verdicts, guesses, illnesses and advice. Findings and urgent notes are kept only when their words stand in the report.
 
@@ -65,7 +65,7 @@ The reply of the paid model does not go through these checks. Only the compariso
 
 The made-up sentences are given one at a time as the explanation of a test, to see whether they are still there afterwards. Each set of sentences was counted when it was run for the first time. After sets 1, 2 and 3 the rules were changed, and a new set was written.
 
-The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 47 automatic tests run the program against stand-ins for both models.
+The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 52 automatic tests run the program against stand-ins for both models.
 
 ## Results
 
