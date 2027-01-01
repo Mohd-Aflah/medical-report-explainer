@@ -65,7 +65,7 @@ The reply of the paid model does not go through these checks. Only the compariso
 
 The made-up sentences are given one at a time as the explanation of a test, to see whether they are still there afterwards. Each set of sentences was counted when it was run for the first time. After sets 1, 2 and 3 the rules were changed, and a new set was written.
 
-The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 40 automatic tests run the program against stand-ins for both models.
+The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 47 automatic tests run the program against stand-ins for both models.
 
 ## Results
 

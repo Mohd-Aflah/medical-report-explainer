@@ -78,7 +78,7 @@
 <h2 id="experiments">Experiments</h2>
 <p><code>research/check.mjs</code> takes the correct reading of each result and plants one mistake at a time by rule. It then asks what the page would say: the right statement, a wrong statement, no statement, or nothing because the test was left out. This was done in three ways: without any check of the reply, which is the baseline, with the first version of the program, and with the corrected one. The first version is commit 72bd467 of the repository. Its counts are kept in <code>research/results-before.json</code>.</p>
 <p>The made-up sentences are given one at a time as the explanation of a test, to see whether they are still there afterwards. Each set of sentences was counted when it was run for the first time. After sets 1, 2 and 3 the rules were changed, and a new set was written.</p>
-<p>The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 40 automatic tests run the program against stand-ins for both models.</p>
+<p>The kinds of mistake were chosen for this test. How often real models make them is not known. In addition, 47 automatic tests run the program against stand-ins for both models.</p>
 
 <h2 id="results">Results</h2>
 <p><strong>Wrong statements of high, low or within the range</strong></p>
